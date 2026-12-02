@@ -1,0 +1,39 @@
+---
+// Couple-name testimonials with a photo, airy and centered. Renders nothing until real reviews are added.
+import { getCollection } from "astro:content";
+import Img from "./Img.astro";
+import { group } from "../lib/photos";
+
+interface Props { featuredOnly?: boolean; limit?: number; heading?: boolean }
+const { featuredOnly = false, limit = 20, heading = true } = Astro.props;
+const list = (await getCollection("testimonials", (t) => !featuredOnly || t.data.featured)).slice(0, limit);
+---
+{list.length > 0 && (
+  <section class="section tms">
+    <div class="wrap">
+      {heading && <div class="center"><span class="script-kicker">kind words</span><h2>From our couples</h2></div>}
+      {list.map((t, i) => {
+        const p = t.data.group && t.data.photo ? group(t.data.group)[t.data.photo - 1] : undefined;
+        return (
+          <figure class:list={["tm reveal", i % 2 && "flip", !p && "solo"]}>
+            {p && <Img photo={p} ratio="portrait" sizes="(min-width: 860px) 420px, 90vw" />}
+            <div class="tm-body">
+              <blockquote>
+                <p class="tm-pull">“{t.data.pull}”</p>
+                <div class="tm-full" set:html={t.rendered?.html} />
+              </blockquote>
+              <figcaption class="small-caps">{t.data.names} · {t.data.kind}</figcaption>
+            </div>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+)}
+<style>
+  .tm { display: grid; gap: clamp(28px, 5vw, 80px); align-items: center; margin: clamp(56px, 8vw, 110px) 0 0; }
+  @media (min-width: 860px) { .tm { grid-template-columns: .8fr 1.2fr; } .tm.flip > :first-child { order: 2; } .tm.solo { grid-template-columns: 1fr; text-align: center; max-width: 780px; margin-inline: auto; } }
+  blockquote { margin: 0; }
+  .tm-pull { font: italic 300 clamp(26px, 3vw, 38px)/1.3 var(--serif); margin: 0 0 18px; }
+  .tm-full { color: var(--ink-soft); }
+</style>

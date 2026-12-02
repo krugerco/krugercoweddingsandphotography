@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Img from "../components/Img.astro";
+import Gallery from "../components/Gallery.astro";
+import PackageCards from "../components/PackageCards.astro";
+import { group, photo } from "../lib/photos";
+---
+<Base
+  title="Engagement, Senior & Family Photographer in North Iowa"
+  description="Engagement sessions, surprise proposals, senior portraits and family photos in Mason City, Clear Lake, Cedar Falls and across North Iowa. Natural, guided and fun."
+  breadcrumbs={[{ name: "Portraits", href: "/portraits" }]}
+  overlay
+>
+  <Hero title="Portraits" script="couples · seniors · families" height="tall"
+    photos={[photo("couples", 5, "Couple embracing among fall trees"), photo("seniors", 13, "Senior girl in graduation stole"), photo("couples", 9, "Couple with their dog on the rocks")]} />
+
+  <nav class="jump wrap" aria-label="Portrait types">
+    <a href="#couples">Engagements &amp; couples</a><a href="#proposals">Proposals</a><a href="#seniors">Seniors &amp; grads</a><a href="#families">Families</a>
+  </nav>
+
+  <section class="section" id="couples">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <span class="script-kicker">engagements</span>
+          <h2>Couples sessions</h2>
+          <p class="lead">A relaxed hour (or a quick 30 minutes) together somewhere you love. We'll guide you into natural moments, never stiff poses, and you'll get photos for save-the-dates, the guest-book table and your walls.</p>
+          <a class="btn solid" href="#couples-pricing">See session pricing</a>
+        </div>
+        <Img photo={photo("couples", 2, "Engaged couple on a wooden boardwalk in fall")} ratio="land" class="reveal" />
+      </div>
+      <div style="margin-top:64px"><Gallery photos={group("couples")} label="Engagement gallery" /></div>
+      <div id="couples-pricing" style="margin-top:64px"><PackageCards categories={["weddings-couples"]} cta="book" /></div>
+    </div>
+  </section>
+
+  <section class="section panel" id="proposals">
+    <div class="wrap">
+      <div class="split reverse">
+        <div class="reveal">
+          <span class="script-kicker">surprise!</span>
+          <h2>Proposal photography</h2>
+          <p class="lead">Popping the question? We'll help plan the spot and the timing, stay hidden until the big moment, and then roll right into a mini session while the happy tears are still fresh.</p>
+          <a class="btn" href="/featured/spring-surprise-proposal">See a real proposal</a>
+        </div>
+        <Img photo={photo("proposal", 3, "Man on one knee proposing in a spring park")} ratio="land" class="reveal" />
+      </div>
+      <div style="margin-top:64px"><Gallery photos={group("proposal")} label="Proposal gallery" /></div>
+    </div>
+  </section>
+
+  <section class="section" id="seniors">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="script-kicker">class of next year</span>
+        <h2>Seniors &amp; grads</h2>
+        <p class="lead">High school seniors and college grads (including plenty of UNI Panthers). Outfit changes, favorite spots, sports and hobbies, and guided posing that actually feels like you.</p>
+      </div>
+      <div style="margin-top:56px"><Gallery photos={group("seniors")} label="Senior portrait gallery" /></div>
+      <h3 class="pk-h">High school seniors</h3>
+      <PackageCards categories={["seniors-hs"]} cta="book" />
+      <h3 class="pk-h">College grads</h3>
+      <PackageCards categories={["seniors-college"]} cta="book" />
+    </div>
+  </section>
+
+  <section class="section panel" id="families">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <span class="script-kicker">all of you</span>
+          <h2>Family sessions</h2>
+          <p class="lead">Kids, grandparents, dogs: everyone's welcome. Sessions are relaxed and playful, at a park, your farm or your favorite spot in town.</p>
+          <a class="btn solid" href="/contact?type=Family">Plan a family session</a>
+        </div>
+        <div class="pair">
+          <Img photo={photo("family", 1, "Family of three outdoors in North Iowa")} ratio="land" class="reveal" />
+          <Img ratio="portrait" label="Family photo coming soon" class="reveal" />
+        </div>
+      </div>
+      <div style="margin-top:64px"><PackageCards categories={["families"]} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; padding-top: 40px; padding-bottom: 8px; }
+  .jump a { font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .jump a:hover { border-color: var(--ink); }
+  .pk-h { text-align: center; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 64px 0 28px; }
+</style>

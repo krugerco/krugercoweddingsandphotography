@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Img from "../../components/Img.astro";
+import { group } from "../../lib/photos";
+const locs = (await getCollection("locations")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Areas We Serve | North Iowa Wedding Photographer" description="Kruger Co. photographs weddings in Mason City, Clear Lake, Forest City, Charles City, Decorah, Cedar Falls, Waterloo and across North Iowa." breadcrumbs={[{ name: "Locations", href: "/locations" }]}>
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="script-kicker">where we shoot</span><h1>Areas we serve</h1><p class="lead">Based in Mason City, photographing and filming weddings across North Iowa and the whole state, with no travel fees in Iowa.</p></div>
+      <div class="locs">
+        {locs.map((l) => (
+          <a class="loc reveal" href={`/locations/${l.id}`}>
+            <Img photo={group(l.data.heroGroup)[l.data.heroPhoto - 1]} ratio="portrait" sizes="(min-width: 860px) 360px, 90vw" />
+            <span class="loc-t">{l.data.town}</span>
+            <span class="small-caps">Wedding photographer</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .locs { display: grid; gap: 40px 28px; margin-top: 64px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .loc { text-decoration: none; text-align: center; display: grid; gap: 6px; }
+  .loc-t { font: 300 26px/1.2 var(--serif); text-transform: uppercase; letter-spacing: .14em; margin-top: 16px; }
+</style>

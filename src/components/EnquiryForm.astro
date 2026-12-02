@@ -1,0 +1,51 @@
+---
+// General inquiry (weddings, engagements, seniors, families). Posts to /api/inquiry → emailed to Lane.
+import { BUSINESS } from "../lib/site";
+interface Props { preset?: string }
+const { preset = "Wedding" } = Astro.props;
+const types = ["Wedding", "Wedding film", "Engagement / couples", "Proposal", "Elopement", "Senior portraits", "Family", "Other"];
+---
+<form class="enq" data-enq>
+  <div class="form-grid">
+    <div class="field"><label for="e-name">Your name(s)</label><input id="e-name" name="name" required autocomplete="name" /></div>
+    <div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email" required autocomplete="email" /></div>
+    <div class="field"><label for="e-phone">Phone</label><input id="e-phone" name="phone" type="tel" autocomplete="tel" /></div>
+    <div class="field"><label for="e-type">I'm interested in</label>
+      <select id="e-type" name="session_type">{types.map((t) => <option selected={t === preset}>{t}</option>)}</select></div>
+    <div class="field"><label for="e-date">Event / session date</label><input id="e-date" name="date" type="date" /></div>
+    <div class="field"><label for="e-venue">Venue or town</label><input id="e-venue" name="venue" /></div>
+    <div class="field"><label for="e-budget">Investment range</label>
+      <select id="e-budget" name="budget"><option value="">Choose one (optional)</option><option>Under $2,000</option><option>$2,000 – $3,500</option><option>$3,500 – $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></div>
+    <div class="field"><label for="e-heard">How did you find us?</label>
+      <select id="e-heard" name="heard"><option value="">Choose one (optional)</option><option>Google</option><option>Instagram</option><option>Facebook</option><option>Friend / family</option><option>Venue or vendor</option><option>Saw you at a wedding</option><option>Other</option></select></div>
+    <div class="field wide"><label for="e-msg">Tell us about it</label><textarea id="e-msg" name="message" required placeholder="Your plans, your vibe, anything you'd like us to know…"></textarea></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  </div>
+  <p class="form-msg err" data-err hidden></p>
+  <div class="btn-row" style="justify-content:flex-start;margin-top:28px">
+    <button class="btn solid" type="submit">Send inquiry</button>
+    <span class="form-note">Prefer to pick a date right now? <a href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check availability</a></span>
+  </div>
+</form>
+<div class="form-msg" data-enq-done hidden>
+  <span class="script-kicker">thank you!</span>
+  <p>Your note is on its way to Lane, who usually replies the same day. If it's urgent, call or text <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-enq]").forEach((form) => form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const err = form.querySelector<HTMLElement>("[data-err]")!;
+    btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
+    try {
+      const body = { ...Object.fromEntries(new FormData(form)), source: "krugerco-weddings:" + location.pathname };
+      const r = await fetch("/api/inquiry", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "Something went wrong. Please try again or call 641-231-4804.");
+      (window as any).gtag?.("event", "generate_lead", { form: "inquiry" });
+      form.hidden = true;
+      const done = form.nextElementSibling as HTMLElement; done.hidden = false; done.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (x) { err.textContent = (x as Error).message; err.hidden = false; }
+    finally { btn.disabled = false; btn.textContent = "Send inquiry"; }
+  }));
+</script>

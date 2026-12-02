@@ -1,0 +1,54 @@
+---
+// Video that looks good and stays fast:
+//  - youtube: shows a high-quality poster, loads the player only on click (no heavy embed on page load)
+//  - src: self-hosted MP4/WebM (e.g. Cloudflare R2/Stream), click-to-play with poster
+//  - nothing yet: a tidy placeholder
+import { getImage } from "astro:assets";
+import type { Photo } from "../lib/photos";
+import Placeholder from "./Placeholder.astro";
+
+interface Props { youtube?: string; src?: string; poster?: Photo; title: string; ratio?: "wide" | "tall" | "square" }
+const { youtube, src, poster, title, ratio = "wide" } = Astro.props;
+const posterUrl = poster ? (await getImage({ src: poster.src, width: 1600, format: "webp", quality: 80 })).src
+  : youtube ? `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg` : undefined;
+---
+<figure class:list={["vid media", `ratio-${ratio}`]}>
+  {youtube ? (
+    <button type="button" class="vid-btn" data-yt={youtube} aria-label={`Play film: ${title}`}>
+      <img src={posterUrl} alt="" loading="lazy" decoding="async" />
+      <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="vid-title">{title}</span>
+    </button>
+  ) : src ? (
+    <video controls playsinline preload="none" poster={posterUrl} title={title}>
+      <source src={src} type={src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+    </video>
+  ) : (
+    <Placeholder kind="video" label={`Film coming soon · ${title}`} />
+  )}
+</figure>
+<style>
+  .vid { margin: 0; }
+  .vid-btn { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .vid-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; }
+  .vid-btn:hover img { transform: scale(1.03); filter: brightness(.92); }
+  .vid-btn:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+  .vid-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.85); color: #fff; display: grid; place-items: center; backdrop-filter: blur(3px);
+    background: rgba(0,0,0,.12); transition: background .4s, scale .4s var(--ease); }
+  .vid-btn:hover .vid-play { background: rgba(255,255,255,.18); scale: 1.06; }
+  .vid-title { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: #fff;
+    font: 400 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .28em; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
+  .vid :global(iframe), .vid video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".vid-btn[data-yt]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = b.getAttribute("aria-label") || "Film";
+      b.replaceWith(f);
+    }, { once: true }));
+</script>

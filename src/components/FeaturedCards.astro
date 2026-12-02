@@ -1,0 +1,37 @@
+---
+// "Featured galleries" grid: tall image, small tracked caption below.
+import { getCollection } from "astro:content";
+import Img from "./Img.astro";
+import { group } from "../lib/photos";
+
+interface Props { limit?: number; exclude?: string }
+const { limit = 4, exclude } = Astro.props;
+const items = (await getCollection("featured", (e) => !e.data.draft && e.id !== exclude))
+  .sort((a, b) => +b.data.date - +a.data.date).slice(0, limit);
+---
+<div class="cards">
+  {items.map((e) => {
+    const cover = group(e.data.group)[e.data.cover - 1];
+    return (
+      <a class="card reveal" href={`/featured/${e.id}`}>
+        <Img photo={cover} ratio="tall" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 90vw" />
+        <span class="card-cap">
+          <span class="card-kind">{e.data.kind}</span>
+          <span class="card-title">{e.data.title}</span>
+          <span class="card-loc">{e.data.location}</span>
+        </span>
+      </a>
+    );
+  })}
+  {items.length < 2 && <div class="card"><Img ratio="tall" label="More real weddings coming soon" /></div>}
+</div>
+<style>
+  .cards { display: grid; gap: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { text-decoration: none; display: block; }
+  .card :global(img) { transition: transform 1.2s var(--ease); }
+  .card:hover :global(img) { transform: scale(1.03); }
+  .card-cap { display: grid; gap: 6px; text-align: center; padding-top: 20px; }
+  .card-kind { font: 400 10.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); }
+  .card-title { font: 400 22px/1.3 var(--serif); }
+  .card-loc { font: italic 300 16px/1.3 var(--serif); color: var(--ink-soft); }
+</style>

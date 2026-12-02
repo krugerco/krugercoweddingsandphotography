@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import Img from "../components/Img.astro";
+import PackageCards from "../components/PackageCards.astro";
+import QuoteBuilder from "../components/QuoteBuilder.astro";
+import { photo } from "../lib/photos";
+import { packagesIn } from "../lib/pricing";
+const photoPk = await packagesIn("weddings-photo");
+const from = photoPk[0]?.price ?? "$2,000";
+---
+<Base
+  title="Wedding Photography Pricing in Iowa | Investment"
+  description={`Wedding photography collections start at ${from}. See photo, film and bundle pricing, or build your own package for an instant estimate. Kruger Co., North Iowa.`}
+  breadcrumbs={[{ name: "Investment", href: "/investment" }]}
+>
+  <section class="section">
+    <div class="wrap split wide-img">
+      <Img photo={photo("wedding", 18, "Bride and groom kissing in the city with a long veil")} ratio="land" eager />
+      <div>
+        <span class="kicker">Investment</span>
+        <h1>Collections &amp; pricing</h1>
+        <p class="lead">Wedding photography collections start at <strong>{from}</strong>. Film collections start at the same price, and booking photo and film together saves 10%.</p>
+        <div class="btn-row" style="justify-content:flex-start"><a class="btn solid" href="#builder">Build your own</a><a class="btn" href="/contact">Ask a question</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2 class="center">Photography</h2>
+      <div style="margin-top:40px"><PackageCards categories={["weddings-photo"]} /></div>
+      <h2 class="center" style="margin-top:96px">Film</h2>
+      <div style="margin-top:40px"><PackageCards categories={["weddings-video"]} /></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:40px"><span class="script-kicker">your day, your way</span><h2>Build your package</h2><p class="lead narrow">Pick photo, film or both, choose your hours and extras, and see your estimate instantly. Send it to Lane in one click.</p></div>
+      <QuoteBuilder />
+    </div>
+  </section>
+</Base>

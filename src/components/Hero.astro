@@ -1,0 +1,81 @@
+---
+// Full-bleed, photo-first hero. Three looks:
+//  - triptych: three photos side by side (collapses to one on phones)
+//  - single: one big photo
+//  - video: muted looping background film (falls back to the first photo as poster / for reduced-motion)
+import { Picture, getImage } from "astro:assets";
+import type { Photo } from "../lib/photos";
+import Placeholder from "./Placeholder.astro";
+
+interface Props {
+  title: string;
+  script?: string;
+  photos: (Photo | undefined)[];
+  video?: { mp4?: string; webm?: string };
+  height?: "full" | "tall" | "mid";
+  align?: "left" | "center";
+}
+const { title, script, photos, video, height = "full", align = "left" } = Astro.props;
+const first = photos.find(Boolean);
+const poster = first ? (await getImage({ src: first.src, width: 1920, format: "webp", quality: 80 })).src : undefined;
+const mode = video && (video.mp4 || video.webm) ? "video" : photos.length >= 3 ? "triptych" : "single";
+const shown = mode === "triptych" ? photos.slice(0, 3) : photos.slice(0, 1);
+---
+<section class:list={["hero", `h-${height}`, `m-${mode}`, `a-${align}`]}>
+  <div class="hero-media">
+    {mode === "video" ? (
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster={poster} aria-hidden="true">
+        {video!.webm && <source src={video!.webm} type="video/webm" />}
+        {video!.mp4 && <source src={video!.mp4} type="video/mp4" />}
+      </video>
+    ) : (
+      shown.map((p, i) => (
+        <div class="hero-cell">
+          {p ? (
+            <Picture src={p.src} alt={p.alt} formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920].filter((w) => w <= p.src.width)}
+              sizes={mode === "triptych" ? "(min-width: 760px) 34vw, 100vw" : "100vw"} quality={82}
+              loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
+          ) : <Placeholder label="Hero photo coming soon" />}
+        </div>
+      ))
+    )}
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy wrap">
+    <h1 class="hero-title" set:html={title} />
+    {script && <p class="hero-script">{script}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .hero { position: relative; color: #fff; overflow: hidden; background: #d9d4c9; isolation: isolate; }
+  .h-full { min-height: min(100svh, 980px); }
+  .h-tall { min-height: min(82svh, 820px); }
+  .h-mid { min-height: min(62svh, 620px); }
+  .hero-media { position: absolute; inset: 0; display: grid; z-index: -2; }
+  .m-triptych .hero-media { grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .m-triptych .hero-media { grid-template-columns: 1fr 1fr 1fr; gap: 6px; } }
+  .m-triptych .hero-cell:not(:first-child) { display: none; }
+  @media (min-width: 760px) { .m-triptych .hero-cell:not(:first-child) { display: block; } }
+  .hero-cell { position: relative; overflow: hidden; }
+  .hero-cell :global(img), .hero-video { width: 100%; height: 100%; object-fit: cover; }
+  .hero-cell :global(img) { animation: drift 18s ease-out both; }
+  @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+  .hero-shade { position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.42) 100%); }
+  .hero-copy { position: relative; min-height: inherit; display: flex; flex-direction: column; justify-content: flex-end;
+    padding-top: 140px; padding-bottom: clamp(48px, 8vw, 96px); }
+  .a-center .hero-copy { align-items: center; text-align: center; justify-content: center; }
+  .hero-title { color: #fff; font-size: clamp(38px, 7vw, 96px); letter-spacing: .14em; line-height: 1.05; margin: 0;
+    text-shadow: 0 2px 30px rgba(0,0,0,.2); animation: rise 1.4s var(--ease) both .2s; }
+  .hero-script { font: 400 clamp(36px, 4.6vw, 64px)/1.1 var(--script); margin: 6px 0 0; color: #fff;
+    animation: rise 1.4s var(--ease) both .5s; }
+  @media (min-width: 900px) { .a-left .hero-script { align-self: flex-end; margin-top: -0.6em; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-cell :global(img), .hero-title, .hero-script { animation: none; } }
+</style>
+<script>
+  // Respect reduced motion: stop the background film and show its poster.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+    document.querySelectorAll<HTMLVideoElement>(".hero-video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+</script>

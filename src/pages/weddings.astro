@@ -1,0 +1,130 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Img from "../components/Img.astro";
+import Video from "../components/Video.astro";
+import Gallery from "../components/Gallery.astro";
+import PackageCards from "../components/PackageCards.astro";
+import FeaturedCards from "../components/FeaturedCards.astro";
+import Testimonials from "../components/Testimonials.astro";
+import QuoteBuilder from "../components/QuoteBuilder.astro";
+import { group, photo } from "../lib/photos";
+
+const faq = [
+  { q: "How far ahead should we book?", a: "Most North Iowa couples book 9 to 18 months out. Peak Saturdays from June to October go first. Check your date in our booking portal; it only takes a minute." },
+  { q: "Do you travel?", a: "Yes. We're based in Mason City and shoot anywhere in Iowa with no travel fee. Weddings outside Iowa are welcome with a travel fee." },
+  { q: "When will we get our photos?", a: "A handful of sneak peeks within 48 hours, then your full online gallery with a print release and every edited image. Expedited delivery is available." },
+  { q: "Can we book photo and film together?", a: "Absolutely. That's what we love most. Booking both saves 10%, and one team means a smoother day with fewer people to coordinate." },
+  { q: "Do you offer engagement sessions?", a: "Yes! The Full Day photo collection includes one, and you can add one to any package." },
+];
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+const gallery = group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" });
+---
+<Base
+  title="Iowa Wedding Photography & Films"
+  description="Documentary wedding photography and cinematic wedding films in North Iowa. Photo, film or both, with instant package pricing. Based in Mason City, serving all of Iowa."
+  schema={[faqSchema]}
+  breadcrumbs={[{ name: "Weddings", href: "/weddings" }]}
+  overlay
+>
+  <Hero title="Wedding<br>photography<br>&amp; film" script="intentional & unscripted" height="tall"
+    photos={[photo("wedding", 6, "Black and white kiss on the wedding day"), photo("wedding", 7, "Garden gazebo wedding ceremony"), photo("wedding", 17, "Couple smiling together after the ceremony")]} />
+
+  <section class="section center">
+    <div class="wrap narrow">
+      <span class="kicker">The experience</span>
+      <h2>Present, calm &amp; a little bit invisible</h2>
+      <p class="lead">We document your wedding as it unfolds, stepping in with gentle direction only when it helps: family photos, golden-hour portraits, the grand exit. You get to actually enjoy your day, and the photos and films show it.</p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="split">
+        <Img photo={photo("wedding", 8, "Bride and groom portrait in the garden")} ratio="portrait" class="reveal" />
+        <div class="reveal">
+          <span class="script-kicker">every collection includes</span>
+          <ul class="incl">
+            <li>Online gallery with print release &amp; unlimited hi-res images</li>
+            <li>48-hour sneak peeks</li>
+            <li>Drone coverage of your venue (weather &amp; airspace permitting)</li>
+            <li>Timeline planning &amp; a venue walk-through when needed</li>
+            <li>No travel fees anywhere in Iowa</li>
+            <li>10% off when you book photo + film together</li>
+          </ul>
+          <a class="btn solid" href="#builder">Build your package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">wedding favorites</span><h2>The gallery</h2></div>
+      <div style="margin-top:56px"><Gallery photos={gallery} label="Wedding photo gallery" placeholders={2} /></div>
+    </div>
+  </section>
+
+  <section class="section panel" id="films">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="script-kicker">wedding films</span>
+        <h2>Films you'll rewatch</h2>
+        <p class="lead">Cinematic, documentary or vintage Super 8. Choose anything from a 3 to 5 minute recap to a full feature film with your ceremony and speeches, all with clean, professional audio on your vows.</p>
+      </div>
+      <div class="films">
+        <Video youtube="miNUol3YFX0" title="Recap film" />
+        <Video title="Feature film" />
+        <Video title="Super 8 film" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="kicker">Investment</span><h2>Wedding collections</h2><p class="lead narrow">Choose a collection or build your own below for an instant estimate.</p></div>
+      <h3 class="pk-h">Photography</h3>
+      <PackageCards categories={["weddings-photo"]} />
+      <h3 class="pk-h">Film</h3>
+      <PackageCards categories={["weddings-video"]} />
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center" style="margin-bottom:40px"><span class="script-kicker">build your own</span><h2>Instant estimate</h2></div>
+      <QuoteBuilder />
+    </div>
+  </section>
+
+  <Testimonials limit={3} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">real weddings</span><h2>Featured stories</h2></div>
+      <div style="margin-top:56px"><FeaturedCards limit={3} /></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap narrow">
+      <div class="center"><span class="kicker">Good to know</span><h2>Questions, answered</h2></div>
+      <div class="faq">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .incl { list-style: none; padding: 0; margin: 10px 0 32px; font-size: 18.5px; }
+  .incl li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .films { display: grid; gap: 20px; margin-top: 48px; }
+  @media (min-width: 860px) { .films { grid-template-columns: 2fr 1fr; } .films > :first-child { grid-row: span 2; aspect-ratio: auto; min-height: 100%; } }
+  .pk-h { text-align: center; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 64px 0 28px; }
+  .faq { margin-top: 40px; }
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; font: 400 21px/1.4 var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::after { content: "+"; font-family: var(--sans); font-weight: 300; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 14px 0 0; color: var(--ink-soft); }
+</style>

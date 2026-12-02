@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import Gallery from "../../components/Gallery.astro";
+import Video from "../../components/Video.astro";
+import FeaturedCards from "../../components/FeaturedCards.astro";
+import { group } from "../../lib/photos";
+import { getImage } from "astro:assets";
+
+export async function getStaticPaths() {
+  return (await getCollection("featured", (e) => !e.data.draft)).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const photos = group(d.group);
+const cover = photos[d.cover - 1];
+const og = cover ? (await getImage({ src: cover.src, width: 1200, format: "jpg", quality: 80 })).src : undefined;
+const heroPhotos = [cover, ...photos.filter((p) => p !== cover && p.src.height > p.src.width).slice(0, 2)];
+const dateStr = d.date.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const article = {
+  "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.description,
+  datePublished: d.date.toISOString(), image: og ? new URL(og, Astro.site).toString() : undefined,
+  author: { "@type": "Organization", name: "Kruger Co. Weddings & Portraits" },
+};
+---
+<Base title={`${d.title}${d.couple ? ` | ${d.couple}` : ""}`} description={d.description} image={og} schema={[article]} overlay
+  breadcrumbs={[{ name: "Real Weddings", href: "/featured" }, { name: d.title, href: `/featured/${entry.id}` }]}>
+  <Hero title={d.couple ?? d.kind} script={d.title.toLowerCase()} photos={heroPhotos} height="tall" align="center" />
+  <article class="section">
+    <div class="wrap narrow center">
+      <p class="small-caps">{d.kind} · {d.location} · {dateStr}</p>
+      <hr class="rule" />
+      <div class="story"><Content /></div>
+    </div>
+    {d.film && <div class="wrap" style="max-width:1040px;margin-top:56px"><Video youtube={d.film} title={`${d.kind} film`} /></div>}
+    <div class="wrap" style="margin-top:72px"><Gallery photos={photos} label={`${d.title} gallery`} /></div>
+    {d.vendors.length > 0 && (
+      <div class="wrap narrow center vendors">
+        <p class="kicker">The team</p>
+        {d.vendors.map((v) => <p><span class="small-caps">{v.role}</span> {v.name}</p>)}
+      </div>
+    )}
+  </article>
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">more love stories</span><h2>Keep exploring</h2></div>
+      <div style="margin-top:48px"><FeaturedCards limit={3} exclude={entry.id} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .story { font-size: 19px; text-align: left; }
+  .story :global(p:first-child::first-letter) { font: 300 4.2em/0.8 var(--serif); float: left; padding: 6px 10px 0 0; }
+  .vendors { margin-top: 64px; }
+  .vendors p { margin: 4px 0; }
+</style>

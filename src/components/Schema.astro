@@ -1,0 +1,27 @@
+---
+import { BUSINESS } from "../lib/site";
+interface Props { extra?: object[] }
+const site = Astro.site!.toString().replace(/\/$/, "");
+const biz = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${site}/#business`,
+  name: BUSINESS.name,
+  alternateName: "Kruger Co. Productions — Weddings",
+  description: "Documentary-style wedding photography, wedding films, engagement, senior and family portraits in Mason City, Clear Lake and across North Iowa.",
+  url: site,
+  telephone: BUSINESS.phone,
+  email: BUSINESS.email,
+  image: `${site}/og.jpg`,
+  priceRange: "$$",
+  address: { "@type": "PostalAddress", addressLocality: BUSINESS.city, addressRegion: BUSINESS.region, addressCountry: "US" },
+  geo: { "@type": "GeoCoordinates", latitude: BUSINESS.geo.lat, longitude: BUSINESS.geo.lng },
+  areaServed: BUSINESS.areaServed.map((n) => ({ "@type": "Place", name: `${n}${n === "Iowa" || n === "North Iowa" ? "" : ", IA"}` })),
+  founder: { "@type": "Person", name: BUSINESS.owner },
+  parentOrganization: { "@type": "Organization", name: BUSINESS.parent.name, url: BUSINESS.parent.url },
+  sameAs: [BUSINESS.parent.url],
+  knowsAbout: ["Wedding photography", "Wedding videography", "Engagement photography", "Senior portraits", "Family photography"],
+};
+const data = [biz, ...(Astro.props.extra ?? [])];
+---
+{data.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}

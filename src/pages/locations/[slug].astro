@@ -1,0 +1,82 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import Img from "../../components/Img.astro";
+import Gallery from "../../components/Gallery.astro";
+import FeaturedCards from "../../components/FeaturedCards.astro";
+import { group, photo } from "../../lib/photos";
+import { BUSINESS } from "../../lib/site";
+
+export async function getStaticPaths() {
+  return (await getCollection("locations")).map((e) => ({ params: { slug: e.id }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const hero = group(d.heroGroup)[d.heroPhoto - 1];
+const nearby = (await Promise.all(d.nearby.map((id) => getEntry("locations", id)))).filter(Boolean);
+const gallery = group("wedding").filter((p) => p !== hero).slice(0, 9);
+const service = {
+  "@context": "https://schema.org", "@type": "Service", serviceType: "Wedding photography and videography",
+  name: d.title, description: d.description, provider: { "@id": new URL("/#business", Astro.site).toString() },
+  areaServed: { "@type": "Place", name: d.town === "North Iowa" ? "North Iowa" : `${d.town}, IA` },
+};
+---
+<Base title={d.title} description={d.description} schema={[service]} overlay
+  breadcrumbs={[{ name: "Locations", href: "/locations" }, { name: d.town, href: `/locations/${entry.id}` }]}>
+  <Hero title={`${d.town}`} script="wedding photographer & filmmaker" photos={[hero]} height="tall" />
+  <section class="section">
+    <div class="wrap narrow center">
+      <h1 class="loc-h1">{d.title}</h1>
+      <p class="lead">{d.intro}</p>
+      <div class="btn-row"><a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a><a class="btn" href="/investment#builder">Instant estimate</a></div>
+    </div>
+  </section>
+
+  {d.spots.length > 0 && (
+    <section class="section panel">
+      <div class="wrap split">
+        <div>
+          <span class="script-kicker">favorite spots</span>
+          <h2>Places we love in {d.town}</h2>
+          <dl class="spots">{d.spots.map((s) => <div><dt>{s.name}</dt><dd>{s.note}</dd></div>)}</dl>
+        </div>
+        <Img photo={photo("wedding", 8, `Wedding portrait by a ${d.town} photographer`)} ratio="portrait" class="reveal" />
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap narrow prose"><Content /></div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">recent work</span><h2>From the gallery</h2></div>
+      <div style="margin-top:48px"><Gallery photos={gallery} label="Recent wedding photos" /></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center"><h2>Real weddings</h2></div>
+      <div style="margin-top:48px"><FeaturedCards limit={3} /></div>
+      {nearby.length > 0 && (
+        <p class="center nearby small-caps">Also serving:{" "}
+          {nearby.map((n, i) => <>{i > 0 && " · "}<a href={`/locations/${n!.id}`}>{n!.data.town}</a></>)}
+        </p>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .loc-h1 { font-size: clamp(26px, 3.4vw, 40px); }
+  .spots { margin: 24px 0 0; }
+  .spots div { padding: 16px 0; border-top: 1px solid var(--line); }
+  .spots dt { font: 400 21px/1.3 var(--serif); }
+  .spots dd { margin: 4px 0 0; color: var(--ink-soft); }
+  .prose :global(h2) { font-size: clamp(22px, 2.6vw, 30px); margin-top: 1.6em; }
+  .prose :global(a) { color: var(--green); }
+  .nearby { margin-top: 56px; }
+</style>

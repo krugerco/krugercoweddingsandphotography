@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import FeaturedCards from "../../components/FeaturedCards.astro";
+---
+<Base title="Real Weddings & Engagements in Iowa" description="Real North Iowa weddings, engagements and proposals photographed and filmed by Kruger Co. See full galleries and get ideas for your own day." breadcrumbs={[{ name: "Real Weddings", href: "/featured" }]}>
+  <section class="section">
+    <div class="wrap">
+      <div class="center narrow"><span class="script-kicker">real love stories</span><h1>Featured galleries</h1><p class="lead">Full stories from real weddings, engagements and proposals around Iowa. Grab a coffee and stay awhile.</p></div>
+      <div style="margin-top:64px"><FeaturedCards limit={100} /></div>
+    </div>
+  </section>
+</Base>

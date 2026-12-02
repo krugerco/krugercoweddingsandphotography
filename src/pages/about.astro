@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Img from "../components/Img.astro";
+import { photo } from "../lib/photos";
+import { BUSINESS } from "../lib/site";
+---
+<Base
+  title="About Lane | Mason City Wedding Photographer"
+  description="Meet Lane Kruger, the Mason City, Iowa photographer and filmmaker behind Kruger Co. Documentary weddings, honest portraits and a calm, fun experience."
+  breadcrumbs={[{ name: "About", href: "/about" }]}
+  schema={[{ "@context": "https://schema.org", "@type": "Person", name: BUSINESS.owner, jobTitle: "Wedding photographer & filmmaker", worksFor: { "@type": "Organization", name: BUSINESS.name }, address: { "@type": "PostalAddress", addressLocality: "Mason City", addressRegion: "IA" } }]}
+>
+  <section class="section">
+    <div class="wrap split">
+      <Img ratio="portrait" label="Portrait of Lane coming soon" />
+      <div>
+        <span class="script-kicker">welcome! i'm lane</span>
+        <h1>A North Iowa photographer &amp; filmmaker</h1>
+        <p class="lead">I'm Lane, the owner of Kruger Co. Productions. Based in Mason City, I spend my days telling stories with a camera for local businesses, UNI graduates, families and, my favorite, couples on the biggest day of their lives.</p>
+        <p>My style is documentary first: I'd rather catch your real laugh than ask for a fake one. On a wedding day I'm a calm presence who keeps things moving, wrangles the family photos, and still finds the quiet in-between moments.</p>
+        <p><em>[Lane, add a few personal lines here: how you got started, family, pets, coffee order, favorite venue. Couples book the person!]</em></p>
+        <a class="btn solid" href="/contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center"><span class="kicker">What to expect</span><h2>The Kruger Co. way</h2></div>
+      <div class="vals">
+        <div><h3>Unscripted</h3><p>Real moments over stiff poses. Gentle direction only when it helps.</p></div>
+        <div><h3>Photo + film</h3><p>One team for both, so your timeline stays simple and everything looks cohesive.</p></div>
+        <div><h3>Fast &amp; generous</h3><p>Sneak peeks in 48 hours, every edited image, and a full print release.</p></div>
+        <div><h3>Local</h3><p>North Iowa born and based. No travel fees anywhere in Iowa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap pair">
+      <Img photo={photo("wedding", 10, "Bride greeting a guest during the reception")} ratio="land" class="reveal" />
+      <Img photo={photo("couples", 7, "Couple sharing a laugh indoors")} ratio="tall" class="reveal" />
+    </div>
+  </section>
+</Base>
+<style>
+  .vals { display: grid; gap: 40px; margin-top: 56px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); text-align: center; }
+  .vals h3 { text-transform: uppercase; letter-spacing: .14em; font-weight: 300; }
+  .vals p { color: var(--ink-soft); }
+</style>

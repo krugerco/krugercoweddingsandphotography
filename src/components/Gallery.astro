@@ -1,0 +1,40 @@
+---
+// Airy masonry gallery with a full-screen PhotoSwipe lightbox (swipe, zoom, keyboard).
+import { getImage } from "astro:assets";
+import type { Photo } from "../lib/photos";
+import Img from "./Img.astro";
+
+interface Props { photos: Photo[]; cols?: 2 | 3; placeholders?: number; label?: string }
+const { photos, cols = 3, placeholders = 0, label = "Gallery" } = Astro.props;
+const items = await Promise.all(photos.map(async (p) => {
+  const big = await getImage({ src: p.src, width: Math.min(2400, p.src.width), format: "webp", quality: 88 });
+  const w = Number(big.attributes.width) || p.src.width;
+  return { p, href: big.src, w, h: Math.round((w * p.src.height) / p.src.width) };
+}));
+const sizes = cols === 3 ? "(min-width: 1180px) 380px, (min-width: 700px) 33vw, 50vw" : "(min-width: 1180px) 580px, 50vw";
+---
+<div class:list={["gal", `c${cols}`]} data-gallery aria-label={label}>
+  {items.map(({ p, href, w, h }) => (
+    <a class="gal-item reveal" href={href} data-pswp-width={w} data-pswp-height={h} target="_blank" rel="noopener">
+      <Img photo={p} sizes={sizes} />
+    </a>
+  ))}
+  {Array.from({ length: placeholders }).map((_, i) => (
+    <div class="gal-item"><Img ratio={i % 3 === 1 ? "land" : "tall"} label="Photo coming soon" /></div>
+  ))}
+</div>
+<style>
+  .gal { columns: 2; column-gap: clamp(8px, 1.6vw, 22px); }
+  @media (min-width: 700px) { .gal.c3 { columns: 3; } }
+  .gal-item { display: block; break-inside: avoid; margin-bottom: clamp(8px, 1.6vw, 22px); cursor: zoom-in; overflow: hidden; }
+  .gal-item :global(img) { transition: transform 1.1s var(--ease); }
+  .gal-item:hover :global(img) { transform: scale(1.025); }
+</style>
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import "photoswipe/style.css";
+  document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((el) => {
+    const lb = new PhotoSwipeLightbox({ gallery: el, children: "a", pswpModule: () => import("photoswipe"), bgOpacity: 0.96, showHideAnimationType: "fade" });
+    lb.init();
+  });
+</script>

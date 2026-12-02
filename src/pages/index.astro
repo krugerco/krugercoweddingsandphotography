@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Img from "../components/Img.astro";
+import Video from "../components/Video.astro";
+import FeaturedCards from "../components/FeaturedCards.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { photo } from "../lib/photos";
+import { BUSINESS } from "../lib/site";
+
+// Drop a short, silent, looping clip in /public/media/ (or Cloudflare R2/Stream) and set it here
+// to swap the photo triptych for a background film, e.g. { mp4: "/media/hero.mp4", webm: "/media/hero.webm" }.
+const HERO_VIDEO: { mp4?: string; webm?: string } | undefined = undefined;
+---
+<Base
+  title="North Iowa Wedding Photographer & Videographer | Kruger Co. Weddings"
+  description="Documentary wedding photography and films from Mason City, Iowa. Serving Clear Lake, North Iowa, Cedar Falls and beyond. Engagements, seniors and families too."
+  overlay
+>
+  <Hero
+    title="Honest,<br>joy-filled<br>stories"
+    script="told in photos & film"
+    photos={[photo("wedding", 2, "Black and white embrace between bride and groom"), photo("wedding", 9, "Bride and groom cheering after their gazebo ceremony"), photo("wedding", 11, "Bride and groom kissing downtown")]}
+    video={HERO_VIDEO}
+  />
+
+  <section class="section center intro">
+    <div class="wrap narrow">
+      <p class="mono" aria-hidden="true">K<span>c</span></p>
+      <p class="small-caps">Iowa wedding photographer &amp; filmmaker<br />based in Mason City · serving North Iowa</p>
+      <hr class="rule" />
+      <p class="lead">Our approach is simple: capture your day the way it actually <em>felt</em>. The happy tears, the loud laughs, the quiet glances in between. Documentary photos and cinematic films that never feel staged, from a team that makes you feel at ease the whole day.</p>
+      <a class="btn soft" href="/weddings">Discover the wedding experience</a>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap split">
+      <Img ratio="portrait" label="Photo of Lane coming soon" class="reveal" />
+      <div class="center reveal">
+        <span class="script-kicker">hi, i'm lane</span>
+        <h2>Meet Lane</h2>
+        <p class="small-caps">A North Iowa photographer &amp; filmmaker<br />with a soft spot for real moments</p>
+        <p class="lead" style="margin-top:22px">I started Kruger Co. to tell real stories, and nothing is more real than a wedding day. I'll be the calm one in the room, keep your timeline on track, and notice the little things you'll want to remember forever.</p>
+        <a class="btn solid" href="/about">Get to know me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="pair">
+        <Img photo={photo("wedding", 4, "Bride embracing her father on the wedding day")} ratio="land" class="reveal" />
+        <Img photo={photo("wedding", 13, "Black and white wedding portrait")} ratio="tall" class="reveal" />
+      </div>
+      <div class="center narrow quote reveal">
+        <p class="big-quote">“Years from now, you won't remember the centerpieces. You'll remember who was there, and how it felt.”</p>
+        <p class="small-caps">Our promise: your day, exactly as it felt</p>
+      </div>
+      <div class="pair flip">
+        <Img photo={photo("wedding", 12, "Black and white portrait of a bride's cathedral veil in the city")} ratio="tall" class="reveal" />
+        <Img photo={photo("wedding", 16, "Bride laughing during the vows")} ratio="land" class="reveal" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel film">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="script-kicker">photo + film</span>
+        <h2>Relive it in motion</h2>
+        <p class="lead">Your vows, the speeches, the first dance: hear them again. Book photo and film together and save 10%, with drone aerials included free.</p>
+      </div>
+      <div class="film-frame reveal">
+        <Video youtube="miNUol3YFX0" title="Wedding recap film" />
+      </div>
+      <div class="center"><a class="btn" href="/weddings#films">Explore wedding films</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">real love stories</span><h2>Featured galleries</h2></div>
+      <div style="margin-top:56px"><FeaturedCards limit={3} /></div>
+      <div class="center" style="margin-top:56px"><a class="btn soft" href="/featured">View more galleries</a></div>
+    </div>
+  </section>
+
+  <Testimonials featuredOnly limit={2} />
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">what we do</span><h2>Ways to work together</h2></div>
+      <div class="svc">
+        {[
+          { href: "/weddings", t: "Weddings", s: "Photo · Film · Both", p: photo("wedding", 8, "Bride and groom portrait") },
+          { href: "/portraits#couples", t: "Engagements", s: "Couples · Proposals", p: photo("couples", 1, "Engaged couple in fall leaves") },
+          { href: "/portraits#seniors", t: "Seniors & Families", s: "Grads · Families", p: photo("seniors", 3, "Senior portrait in a historic hallway") },
+        ].map((c) => (
+          <a class="svc-card reveal" href={c.href}>
+            <Img photo={c.p} ratio="tall" sizes="(min-width: 860px) 360px, 90vw" />
+            <span class="svc-t">{c.t}</span>
+            <span class="small-caps">{c.s}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split wide-img">
+      <Img photo={photo("wedding", 5, "Groom's hands holding the bride's hands with rings")} ratio="land" class="reveal" />
+      <div class="lines reveal">
+        <p>Documenting</p>
+        <p class="script">the nervous laughs,</p>
+        <p class="script">tight hugs,</p>
+        <p class="script">&amp; happy tears</p>
+        <p>with care</p>
+        <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Inquire about your date</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight panel center">
+    <div class="wrap">
+      <p class="small-caps">Proudly photographing weddings across</p>
+      <p class="towns">
+        <a href="/locations/mason-city-wedding-photographer">Mason City</a> ·
+        <a href="/locations/clear-lake-wedding-photographer">Clear Lake</a> ·
+        <a href="/locations/forest-city-wedding-photographer">Forest City</a> ·
+        <a href="/locations/charles-city-wedding-photographer">Charles City</a> ·
+        <a href="/locations/decorah-wedding-photographer">Decorah</a> ·
+        <a href="/locations/cedar-falls-waterloo-wedding-photographer">Cedar Falls &amp; Waterloo</a> ·
+        <a href="/locations/north-iowa-wedding-photographer">all of North Iowa</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mono { font: 300 64px/1 var(--serif); letter-spacing: -.02em; margin: 0 0 14px; }
+  .mono span { font-size: .55em; margin-left: -2px; }
+  .quote { padding: clamp(56px, 8vw, 110px) 0; }
+  .big-quote { font: italic 300 clamp(26px, 3.2vw, 40px)/1.35 var(--serif); margin-bottom: 18px; }
+  .film-frame { max-width: 1040px; margin: 48px auto; }
+  .svc { display: grid; gap: 32px; margin-top: 56px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .svc-card { text-decoration: none; text-align: center; display: grid; gap: 8px; }
+  .svc-t { font: 300 28px/1.2 var(--serif); text-transform: uppercase; letter-spacing: .16em; margin-top: 18px; }
+  .svc-card :global(img) { transition: transform 1.2s var(--ease); }
+  .svc-card:hover :global(img) { transform: scale(1.03); }
+  .lines { text-align: center; }
+  .lines p { margin: 0; font: 300 clamp(26px, 3vw, 38px)/1.25 var(--serif); text-transform: uppercase; letter-spacing: .16em; }
+  .lines .script { font: 400 clamp(40px, 5vw, 64px)/1.15 var(--script); text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
+  .lines .btn { margin-top: 36px; }
+  .towns { font: italic 300 clamp(20px, 2.2vw, 26px)/1.8 var(--serif); margin: 10px 0 0; }
+  .towns a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .towns a:hover { border-color: var(--ink); }
+</style>

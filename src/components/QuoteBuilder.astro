@@ -1,0 +1,235 @@
+---
+// Instant wedding estimate — same options, prices and math as the builder on krugercoproductions.com/weddings
+// (Admin → Quote Builder). Submits to /api/quote-request, which forwards into Lane's existing quote inbox.
+import { getQuoteOptions } from "../lib/pricing";
+import { BUSINESS } from "../lib/site";
+const cfg = await getQuoteOptions();
+---
+<div class="qb" id="builder" data-qb data-cfg={JSON.stringify(cfg)} data-book={BUSINESS.bookUrl}>
+  <div class="qb-main">
+    <div class="qb-step">
+      <p class="qb-n">01</p>
+      <div><h3>What would you like?</h3><p class="qb-hint">Pick one or both. Booking photo and film together saves <span data-bundle></span>%.</p></div>
+      <div class="qb-svcs" data-svcs></div>
+    </div>
+    <div class="qb-step">
+      <p class="qb-n">02</p>
+      <div><h3>How many hours of coverage?</h3><p class="qb-hint">Most full weddings need about 8 hours, from getting ready through the first dances.</p></div>
+      <div class="qb-hours">
+        <output class="qb-hrs" data-hrs-out>8 hours</output>
+        <input type="range" data-hours aria-label="Hours of coverage" />
+        <div class="qb-presets" data-presets></div>
+      </div>
+    </div>
+    <div class="qb-step">
+      <p class="qb-n">03</p>
+      <div><h3>What you'll receive</h3><p class="qb-hint">Included items are already checked. Add anything extra.</p></div>
+      <div class="qb-opts" data-kind="deliverable"></div>
+    </div>
+    <div class="qb-step">
+      <p class="qb-n">04</p>
+      <div><h3>Extras</h3><p class="qb-hint">Nice-to-haves couples often add.</p></div>
+      <div class="qb-opts" data-kind="addon"></div>
+    </div>
+  </div>
+
+  <aside class="qb-sum" aria-live="polite">
+    <p class="kicker" data-sum-kicker>Your estimate</p>
+    <p class="qb-total" data-total>$0</p>
+    <p class="qb-sub" data-sub></p>
+    <ul class="qb-lines" data-lines></ul>
+    <p class="qb-custom" data-custom hidden>You've picked something Lane prices personally, so treat this as a starting point. Your final quote comes straight from Lane.</p>
+    <button class="btn solid qb-go" type="button" data-open-form>Send me this quote</button>
+    <a class="text-link" href={BUSINESS.bookUrl} target="_blank" rel="noopener">or check your date</a>
+  </aside>
+
+  <form class="qb-form" data-qb-form hidden>
+    <h3>Where should Lane send your quote?</h3>
+    <div class="form-grid">
+      <div class="field"><label for="q-name">Your names</label><input id="q-name" name="name" required autocomplete="name" placeholder="Emily & John" /></div>
+      <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" required autocomplete="email" /></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" /></div>
+      <div class="field"><label for="q-pref">Best way to reach you</label>
+        <select id="q-pref" name="contact_pref"><option value="email">Email</option><option value="text">Text</option><option value="call">Phone call</option></select></div>
+      <div class="field"><label for="q-date">Wedding date</label><input id="q-date" name="wedding_date" type="date" /></div>
+      <div class="field"><label for="q-venue">Venue / town</label><input id="q-venue" name="venue" placeholder="e.g. Surf Ballroom, Clear Lake" /></div>
+      <div class="field wide"><label for="q-msg">Tell us about your day</label><textarea id="q-msg" name="message" placeholder="Guest count, vibe, anything you're dreaming of…"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    </div>
+    <p class="form-msg err" data-err hidden></p>
+    <div class="btn-row" style="justify-content:flex-start;margin-top:26px">
+      <button class="btn solid" type="submit" data-send>Send my quote</button>
+      <span class="form-note">Lane usually replies the same day. No spam, ever.</span>
+    </div>
+  </form>
+  <div class="form-msg qb-done" data-done hidden></div>
+</div>
+
+<style is:global>
+  /* global (but .qb-prefixed) because option cards are rendered by the script below */
+  .qb { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .qb { grid-template-columns: 1fr 340px; align-items: start; } .qb-form, .qb-done { grid-column: 1 / -1; } }
+  .qb-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 18px; padding: 34px 0; border-top: 1px solid var(--line); }
+  .qb-step > :last-child { grid-column: 2; }
+  .qb-n { font: 300 30px/1 var(--serif); color: var(--mut); margin: 0; }
+  .qb-step h3 { margin: 0 0 4px; }
+  .qb-hint { color: var(--ink-soft); font-size: 16px; margin: 0 0 18px; }
+  .qb-svcs { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .qb-svcs { grid-template-columns: 1fr 1fr; } }
+  .qb-svc, .qb-opt { all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid var(--line); padding: 18px 20px; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; min-width: 0; align-items: start; background: #fff; transition: border-color .25s, background .25s; }
+  .qb-svc:hover, .qb-opt:hover { border-color: var(--ink-soft); }
+  .qb-svc[aria-checked="true"], .qb-opt[aria-checked="true"] { border-color: var(--ink); background: var(--cream); }
+  .qb-svc:focus-visible, .qb-opt:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .qb-box { width: 18px; height: 18px; border: 1px solid var(--ink-soft); margin-top: 4px; display: grid; place-items: center; }
+  [aria-checked="true"] .qb-box { background: var(--ink); border-color: var(--ink); }
+  [aria-checked="true"] .qb-box::after { content: ""; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg) translate(1px, -1px); }
+  .qb-oname { font: 400 19px/1.3 var(--serif); }
+  .qb-odesc { grid-column: 2 / -1; font-size: 15px; color: var(--ink-soft); line-height: 1.5; }
+  .qb-oprice { font: 400 12px/1.5 var(--sans); letter-spacing: .06em; color: var(--ink-soft); text-align: right; max-width: 11ch; }
+  .qb-oprice small { display: block; color: var(--mut); font-size: 11px; }
+  .qb-opts { display: grid; gap: 10px; }
+  @media (min-width: 640px) { .qb-opts { grid-template-columns: 1fr 1fr; } }
+  .qb-tag { font: 400 9.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--green); margin-left: 8px; }
+  .qb-hrs { font: 300 44px/1 var(--serif); display: block; margin-bottom: 8px; }
+  .qb-hours input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; }
+  .qb-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .qb-presets button { all: unset; cursor: pointer; font: 400 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; border: 1px solid var(--line); padding: 10px 14px; }
+  .qb-presets button[aria-pressed="true"] { border-color: var(--ink); }
+  .qb-sum { position: sticky; top: 100px; background: var(--panel); padding: 36px 30px; text-align: center; }
+  .qb-total { font: 300 58px/1 var(--serif); margin: 0; }
+  .qb-sub { font: italic 300 18px/1.4 var(--serif); color: var(--ink-soft); margin: 8px 0 20px; }
+  .qb-lines { list-style: none; padding: 0; margin: 0 0 22px; text-align: left; font-size: 15.5px; }
+  .qb-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .qb-lines li span:last-child { color: var(--ink-soft); white-space: nowrap; }
+  .qb-lines .disc span:last-child { color: var(--green); }
+  .qb-custom { font-size: 15px; color: var(--ink-soft); text-align: left; }
+  .qb-go { width: 100%; margin-bottom: 16px; }
+  .qb-form { border-top: 1px solid var(--line); padding-top: 40px; position: relative; }
+</style>
+
+<script>
+  type Opt = { id: number; kind: string; service: string; name: string; description: string; price: number; hourly: number; default_on: number; sort_order: number; active: number; on_request: number };
+  type Cfg = { options: Opt[]; settings: Record<string, string> };
+  const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+  const SVC: Record<string, string> = { photo: "Photo", video: "Film", any: "" };
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-qb]")) {
+    let cfg: Cfg = JSON.parse(root.dataset.cfg!);
+    const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    let services = new Set<string>(["photo"]);
+    let hours = 8;
+    let picks = new Set<number>();
+
+    const st = () => cfg.settings;
+    const minH = () => +st().quote_min_hours || 4;
+    const maxH = () => +st().quote_max_hours || 12;
+    const showAddons = () => st().quote_show_addon_prices === "1";
+    const active = () => cfg.options.filter((o) => o.active).sort((a, b) => a.sort_order - b.sort_order);
+
+    function init() {
+      hours = Math.min(maxH(), Math.max(minH(), +st().quote_default_hours || 8));
+      services = new Set(active().filter((o) => o.kind === "service" && o.default_on).map((o) => o.service));
+      if (!services.size) services.add("photo");
+      picks = new Set(active().filter((o) => o.kind !== "service" && o.default_on).map((o) => o.id));
+      const r = $<HTMLInputElement>("[data-hours]");
+      r.min = String(minH()); r.max = String(maxH()); r.step = "1"; r.value = String(hours);
+      $("[data-bundle]").textContent = st().quote_bundle_discount || "0";
+      render();
+    }
+
+    function compute() {
+      const a = active();
+      const svc = a.filter((o) => o.kind === "service" && services.has(o.service));
+      const chosen = a.filter((o) => o.kind !== "service" && picks.has(o.id) && (o.service === "any" || services.has(o.service)));
+      const lines = [...svc, ...chosen].map((o) => ({ o, amount: o.on_request ? 0 : Math.round((+o.price || 0) + (+o.hourly || 0) * hours) }));
+      const subtotal = lines.reduce((s, l) => s + l.amount, 0);
+      const pct = services.has("photo") && services.has("video") ? +st().quote_bundle_discount || 0 : 0;
+      const discount = Math.round((subtotal * pct) / 100);
+      return { lines, pct, discount, total: subtotal - discount, custom: lines.some((l) => l.o.on_request) };
+    }
+
+    function tag(o: Opt) {
+      const flat = +o.price || 0, hr = +o.hourly || 0;
+      if (o.on_request) return { a: "Custom quote" };
+      if (!flat && !hr) return { a: "Included" };
+      if (o.kind === "addon" && !showAddons()) return { a: "" };
+      const t = "+" + money(flat + hr * hours);
+      return hr ? { a: t, n: `${flat ? money(flat) + " + " : ""}${money(hr)}/hr × ${hours}` } : { a: t };
+    }
+
+    const box = '<span class="qb-box" aria-hidden="true"></span>';
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+    function render() {
+      const a = active();
+      // services
+      $("[data-svcs]").innerHTML = a.filter((o) => o.kind === "service").map((o) => {
+        const t = `${money(+o.price || 0)} + ${money(+o.hourly || 0)}/hr`;
+        return `<button type="button" role="checkbox" class="qb-svc" data-svc="${o.service}" aria-checked="${services.has(o.service)}">${box}<span class="qb-oname">${esc(o.name)}</span><span class="qb-oprice">${t}</span>${o.description ? `<span class="qb-odesc">${esc(o.description)}</span>` : ""}</button>`;
+      }).join("");
+      // options
+      root.querySelectorAll<HTMLElement>(".qb-opts").forEach((el) => {
+        const list = a.filter((o) => o.kind === el.dataset.kind && (o.service === "any" || services.has(o.service)));
+        el.innerHTML = list.map((o) => {
+          const t = tag(o);
+          return `<button type="button" role="checkbox" class="qb-opt" data-opt="${o.id}" aria-checked="${picks.has(o.id)}">${box}<span class="qb-oname">${esc(o.name)}${o.service !== "any" ? `<span class="qb-tag">${SVC[o.service]}</span>` : ""}</span><span class="qb-oprice">${t.a}${t.n ? `<small>${t.n}</small>` : ""}</span>${o.description ? `<span class="qb-odesc">${esc(o.description)}</span>` : ""}</button>`;
+        }).join("") || `<p class="qb-hint">Choose photo or film above to see options.</p>`;
+      });
+      // hours
+      $("[data-hrs-out]").textContent = `${hours} hours`;
+      const presets: [number, string][] = [[minH(), "Ceremony + portraits"], [Math.min(maxH(), Math.max(minH(), 8)), "Most popular"], [maxH(), "All day"]];
+      $("[data-presets]").innerHTML = presets.map(([h, l]) => `<button type="button" data-preset="${h}" aria-pressed="${h === hours}">${l} · ${h}h</button>`).join("");
+      // summary
+      const q = compute();
+      $("[data-total]").innerHTML = money(q.total) + (q.custom ? "<span>+</span>" : "");
+      $("[data-sum-kicker]").textContent = q.custom ? "Your starting estimate" : "Your estimate";
+      $("[data-sub]").textContent = services.size ? `${hours} hours of ${[...services].map((s) => (s === "photo" ? "photography" : "film")).join(" + ")}` : "Pick photo, film or both";
+      $("[data-lines]").innerHTML = q.lines.map((l) => {
+        const amt = l.o.on_request ? "Lane will quote" : !l.amount ? "Included" : l.o.kind === "addon" && !showAddons() ? "Added" : money(l.amount);
+        return `<li><span>${esc(l.o.name)}</span><span>${amt}</span></li>`;
+      }).join("") + (q.discount ? `<li class="disc"><span>Photo + film bundle (${q.pct}%)</span><span>−${money(q.discount)}</span></li>` : "");
+      $("[data-custom]").hidden = !q.custom;
+      $<HTMLButtonElement>("[data-open-form]").disabled = !services.size;
+    }
+
+    root.addEventListener("click", (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-svc],[data-opt],[data-preset],[data-open-form]");
+      if (!t) return;
+      if (t.dataset.svc) { const s = t.dataset.svc; services.has(s) ? services.delete(s) : services.add(s); }
+      else if (t.dataset.opt) { const id = +t.dataset.opt; picks.has(id) ? picks.delete(id) : picks.add(id); }
+      else if (t.dataset.preset) { hours = +t.dataset.preset; $<HTMLInputElement>("[data-hours]").value = String(hours); }
+      else if (t.hasAttribute("data-open-form")) {
+        const f = $<HTMLFormElement>("[data-qb-form]"); f.hidden = false; f.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => f.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true }), 500); return;
+      }
+      render();
+    });
+    $<HTMLInputElement>("[data-hours]").addEventListener("input", (e) => { hours = +(e.target as HTMLInputElement).value; render(); });
+
+    $<HTMLFormElement>("[data-qb-form]").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget as HTMLFormElement;
+      const f = new FormData(form);
+      const body = { ...Object.fromEntries(f), services: [...services], hours, options: [...picks], source: "krugerco-weddings:" + location.pathname };
+      const btn = $<HTMLButtonElement>("[data-send]"); const err = $("[data-err]");
+      btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
+      try {
+        const r = await fetch("/api/quote-request", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || "Something went wrong. Please try again or call 641-231-4804.");
+        const q = compute();
+        (window as any).gtag?.("event", "generate_lead", { value: q.total, currency: "USD", form: "wedding_quote" });
+        form.hidden = true;
+        const done = $("[data-done]");
+        done.innerHTML = `<span class="script-kicker">thank you!</span><p>Thanks, ${esc(String(f.get("name")).split(/[ &]/)[0])}! Your ${q.custom ? "starting " : ""}estimate of <strong>${money(q.total)}</strong> is on its way to Lane, who usually replies the same day.</p><p>Want to lock in your date now? <a href="${root.dataset.book}" target="_blank" rel="noopener">Check availability</a>.</p>`;
+        done.hidden = false; done.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (x) {
+        err.textContent = (x as Error).message; err.hidden = false;
+      } finally { btn.disabled = false; btn.textContent = "Send my quote"; }
+    });
+
+    init();
+    // Refresh with live prices in case they changed since the last deploy.
+    fetch("/api/quote-options").then((r) => (r.ok ? r.json() : null)).then((c) => { if (c?.options?.length) { cfg = c; init(); } }).catch(() => {});
+  }
+</script>

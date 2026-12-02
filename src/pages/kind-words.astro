@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Img from "../components/Img.astro";
+import { getCollection } from "astro:content";
+import { photo } from "../lib/photos";
+import { BUSINESS } from "../lib/site";
+const list = await getCollection("testimonials");
+const reviewSchema = list.length ? [{
+  "@context": "https://schema.org", "@type": "ProfessionalService", "@id": new URL("/#business", Astro.site).toString(), name: BUSINESS.name,
+  aggregateRating: { "@type": "AggregateRating", ratingValue: (list.reduce((s, t) => s + t.data.rating, 0) / list.length).toFixed(1), reviewCount: list.length },
+  review: list.map((t) => ({ "@type": "Review", author: { "@type": "Person", name: t.data.names }, reviewRating: { "@type": "Rating", ratingValue: t.data.rating }, reviewBody: t.body?.trim() || t.data.pull })),
+}] : [];
+---
+<Base title="Reviews from Our Couples | Kind Words" description="Reviews from couples and families who booked Kruger Co. for wedding photography, films and portraits in North Iowa." schema={reviewSchema} breadcrumbs={[{ name: "Kind Words", href: "/kind-words" }]}>
+  <section class="section center">
+    <div class="wrap narrow">
+      <span class="script-kicker">kind words</span>
+      <h1>From our couples</h1>
+      {list.length === 0 && (
+        <>
+          <p class="lead">We're gathering reviews from our couples and families. In the meantime, Lane is happy to put you in touch with past clients.</p>
+          <div class="btn-row"><a class="btn solid" href="/contact">Ask for references</a></div>
+          <div style="margin-top:64px"><Img photo={photo("wedding", 3, "Bride hugging a loved one")} ratio="land" /></div>
+        </>
+      )}
+    </div>
+  </section>
+  <Testimonials heading={false} />
+</Base>

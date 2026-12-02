@@ -1,0 +1,34 @@
+---
+// Package cards pulled live from Lane's admin (krugercoproductions.com) at build time.
+import { packagesIn } from "../lib/pricing";
+import { BUSINESS } from "../lib/site";
+interface Props { categories: string[]; cta?: "inquire" | "book" }
+const { categories, cta = "inquire" } = Astro.props;
+const pkgs = await packagesIn(...categories);
+---
+<div class="pk">
+  {pkgs.map((p) => (
+    <article class:list={["pk-card reveal", p.featured && "is-feat"]}>
+      {p.featured ? <span class="pk-flag">Most loved</span> : null}
+      <p class="pk-dur">{p.duration_label}</p>
+      <h3 class="pk-name">{p.name}</h3>
+      <p class="pk-price">{p.price}</p>
+      <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+      <a class="btn" href={cta === "book" ? (p.cta_url || BUSINESS.bookUrl) : "/contact"} target={cta === "book" ? "_blank" : undefined} rel={cta === "book" ? "noopener" : undefined}>
+        {cta === "book" ? "Book this session" : "Inquire"}
+      </a>
+    </article>
+  ))}
+</div>
+<style>
+  .pk { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .pk-card { position: relative; background: #fff; border: 1px solid var(--line); padding: 44px 32px 36px; text-align: center; display: flex; flex-direction: column; }
+  .pk-card.is-feat { border-color: var(--ink); }
+  .pk-flag { position: absolute; top: -11px; left: 50%; translate: -50% 0; background: var(--ink); color: #fff; font: 400 10px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; padding: 6px 14px; }
+  .pk-dur { font: 400 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .26em; color: var(--mut); margin: 0 0 10px; }
+  .pk-name { font: 300 30px/1.1 var(--serif); text-transform: uppercase; letter-spacing: .12em; }
+  .pk-price { font: italic 300 26px/1 var(--serif); color: var(--ink-soft); margin: 4px 0 22px; }
+  .pk-card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; font-size: 16.5px; color: var(--ink-soft); flex: 1; }
+  .pk-card li + li { border-top: 1px solid var(--line); padding-top: 10px; }
+  .pk-card .btn { align-self: center; }
+</style>
