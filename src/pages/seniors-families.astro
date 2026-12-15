@@ -9,11 +9,13 @@ import { packagesIn } from "../lib/pricing";
 
 const hs = await packagesIn("seniors-hs");
 const fam = await packagesIn("families");
+const col = await packagesIn("seniors-college");
 const seniorFrom = hs[0]?.price ?? "$250";
 const famFrom = fam[0]?.price ?? "$350";
+const gradFrom = col[0]?.price ?? "$115";
 const faq = [
   { q: "When should seniors book their photos?", a: "Most Iowa seniors book the summer or early fall before senior year, when the light and the leaves are at their best. Spring sessions work well for college grads in cap and gown." },
-  { q: "How much are senior pictures?", a: `High school senior sessions start at ${seniorFrom}, and college grad sessions are also available. Every session includes guided posing and an online gallery.` },
+  { q: "How much are senior pictures?", a: `High school senior sessions start at ${seniorFrom}, and college grad sessions start at ${gradFrom}. Every session includes guided posing and an online gallery.` },
   { q: "Where do family sessions happen?", a: "Anywhere that feels like you: a park, your farm, your backyard or a favorite spot in town. We photograph families across Mason City, Clear Lake and North Iowa." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
@@ -37,7 +39,7 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
       <div class="center narrow">
         <span class="script-kicker">class of next year</span>
         <h2>Senior pictures &amp; grads</h2>
-        <p class="lead">High school seniors and college grads (including plenty of UNI Panthers). Outfit changes, favorite spots, sports and hobbies, and guided posing that actually feels like you.</p>
+        <p class="lead">High school seniors and college grads (UNI Panthers, Iowa State Cyclones and more). Outfit changes, favorite spots, sports and hobbies, and guided posing that actually feels like you.</p>
       </div>
       <div style="margin-top:56px"><Gallery photos={group("seniors")} label="Senior portrait gallery" /></div>
       <h3 class="pk-h">High school seniors</h3>

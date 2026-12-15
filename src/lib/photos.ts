@@ -13,6 +13,7 @@ const ALT: Record<string, string> = {
   seniors: "Senior portrait session in Iowa",
   engagements: "Engaged couple during a North Iowa engagement session",
   ceremony: "Church wedding ceremony in Iowa",
+  "indoor-engagement": "Engaged couple during an indoor winter engagement session in Iowa",
 };
 
 /** All photos in a group, in filename order. Optional `alts` overrides alt text per index (1-based). */
