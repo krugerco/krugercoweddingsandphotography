@@ -8,6 +8,7 @@
     "dist",
     "node_modules",
     "functions",
-    "functions-lib"
+    "functions-lib",
+    "worker"
   ]
 }

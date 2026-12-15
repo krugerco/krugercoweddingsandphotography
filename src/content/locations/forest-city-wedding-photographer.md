@@ -1,13 +1,13 @@
 ---
 town: "Forest City"
 title: "Forest City, Iowa Wedding Photographer"
-description: "Forest City, Iowa wedding and engagement photographer. Pilot Knob overlooks, Waldorf University and small-town venues in Winnebago County, by Kruger Co."
+description: "Forest City, Iowa wedding and engagement photographer. Pilot Knob overlooks, Waldorf University and small-town venues in Winnebago and Hancock counties, by Kruger Co."
 intro: "Forest City is a short drive from our Mason City studio and full of beautiful backdrops, from the wooded overlook at Pilot Knob to the brick-and-green Waldorf University campus."
 heroGroup: couples
 heroPhoto: 3
 order: 4
 spots:
-  - { name: "Pilot Knob State Park", note: "One of the highest points in Iowa, with a stone tower, forest trails and fall color." }
+  - { name: "Pilot Knob State Park", note: "One of the highest hills in North Iowa, with a historic stone observation tower, forest trails and fall color." }
   - { name: "Waldorf University", note: "Classic campus architecture, perfect for alumni couples." }
   - { name: "Downtown Forest City", note: "Small-town streets for relaxed, documentary engagement sessions." }
 nearby: ["clear-lake-wedding-photographer", "mason-city-wedding-photographer", "north-iowa-wedding-photographer"]

@@ -2,7 +2,7 @@
 
 The standalone, photo-first site for Kruger Co.'s wedding, engagement, senior and family work. Commercial and video work stays on [krugercoproductions.com](https://krugercoproductions.com).
 
-**Stack:** [Astro](https://astro.build) (static), Cloudflare Pages + Pages Functions, PhotoSwipe lightbox. Photos are optimized automatically at build time into AVIF/WebP in several sizes.
+**Stack:** [Astro](https://astro.build) (static), a Cloudflare Worker that serves the site and runs the form endpoints in `/functions/api`, PhotoSwipe lightbox. Photos are optimized automatically at build time into AVIF/WebP in several sizes.
 
 ## Everyday tasks
 
@@ -23,7 +23,7 @@ The standalone, photo-first site for Kruger Co.'s wedding, engagement, senior an
 - **Inquiry form** → `POST /api/inquiry` → emailed to Lane via Resend, plus a confirmation to the client. If Resend isn't configured yet, it falls back to the main site's quote inbox.
 - **Check your date** buttons → Lane's Unscripted booking portal.
 
-Cloudflare Pages environment variables (Settings → Variables and Secrets):
+Cloudflare Worker variables (Workers & Pages → krugercoweddingsandphotography → Settings → Variables and Secrets):
 
 | Name | Value |
 |---|---|
@@ -40,4 +40,4 @@ npm run build      # type-check + build to dist/
 npm run preview    # run dist/ + /functions locally with Wrangler
 ```
 
-Cloudflare Pages settings: build command `npm run build`, output directory `dist`. Set `SITE_URL` to the final domain (used for canonical URLs, sitemap and schema), and update the sitemap line in `public/robots.txt`.
+Hosting: its own Cloudflare Worker, `krugercoweddingsandphotography`, deployed by Cloudflare's Git integration on every push. `wrangler.jsonc` runs `npm run build` and serves `dist/`; `worker/index.ts` routes `/api/*` to the handlers in `/functions/api`. The `*.workers.dev` address sends a noindex header. When the domain is ready, add it under the Worker's Settings → Domains & Routes. Set `SITE_URL` to the final domain (used for canonical URLs, sitemap and schema), and update the sitemap line in `public/robots.txt`.

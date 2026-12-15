@@ -8,7 +8,7 @@ heroPhoto: 4
 order: 5
 spots:
   - { name: "Cedar River riverfront & whitewater park", note: "Moving water, trails and bridges for wedding-day portraits." }
-  - { name: "Historic Main Street", note: "Brick storefronts and the iconic suspension bridge nearby." }
+  - { name: "Historic Main Street", note: "Brick storefronts and the historic Main Street bridge over the Cedar River." }
   - { name: "Local churches", note: "Lots of beautiful sanctuaries; we're experienced with every officiant's photo rules." }
 nearby: ["mason-city-wedding-photographer", "decorah-wedding-photographer", "north-iowa-wedding-photographer"]
 ---

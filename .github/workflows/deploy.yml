@@ -1,11 +1,8 @@
-# Builds the site and deploys it to Cloudflare Pages.
-# Optimized photos are cached between runs, so only new photos get processed (keeps builds fast).
-# Needs repo secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID, plus a Pages project
-# named "krugerco-weddings". Until those exist this workflow just builds and skips the deploy.
-name: Build & deploy
+# Checks that the site builds. Deploys come from Cloudflare's own Git integration
+# (Worker "krugercoweddingsandphotography", configured in wrangler.jsonc), not from here.
+name: Build check
 on:
   push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
   schedule:
@@ -14,7 +11,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions: { contents: read, deployments: write }
+    permissions: { contents: read }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,10 +25,3 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://krugercoweddings.com' }}
-      - name: Deploy to Cloudflare Pages
-        if: github.event_name != 'pull_request' && env.CF_TOKEN != ''
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler pages deploy dist --project-name=krugerco-weddings --branch=${{ github.ref_name }}

@@ -1,0 +1,16 @@
+// Cloudflare Worker "krugercoweddingsandphotography" (its own project, separate
+// from krugercoproductions.com). Cloudflare builds and deploys it from this repo.
+{
+  "name": "krugercoweddingsandphotography",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true }
+}

@@ -15,6 +15,6 @@ nearby: ["charles-city-wedding-photographer", "north-iowa-wedding-photographer",
 ---
 ## Elopements and micro-weddings
 
-Not every love story needs 200 guests. Decorah is perfect for elopements and micro-weddings: a short ceremony at an overlook, portraits along the trails, and dinner downtown. Ask about shorter-coverage options in the [package builder](/investment#builder). Coverage starts at 4 hours.
+Not every love story needs 200 guests. Decorah is perfect for elopements and micro-weddings: a short ceremony at an overlook, portraits along the trails, and dinner downtown. Shorter coverage, starting at 4 hours, is available in the [package builder](/investment#builder).
 
 [Check your date](/contact)
