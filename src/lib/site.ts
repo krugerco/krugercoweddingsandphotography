@@ -12,6 +12,8 @@ export const BUSINESS = {
   geo: { lat: 43.1536, lng: -93.201 },
   // Lane's existing Unscripted booking portal (same link as krugercoproductions.com).
   bookUrl: "https://unscriptedphotographers.com/b/cNA2dXOZ1hfXWV",
+  instagram: "https://www.instagram.com/krugercoproductions",
+  unscripted: "https://unscriptedphotographers.com/krugercoproductionsllc",
   areaServed: [
     "Mason City", "Clear Lake", "Forest City", "Charles City", "Garner", "Britt", "Osage",
     "Decorah", "Cedar Falls", "Waterloo", "Waverly", "North Iowa", "Iowa",
@@ -20,8 +22,9 @@ export const BUSINESS = {
 
 export const NAV = [
   { href: "/weddings", label: "Weddings" },
-  { href: "/portraits", label: "Portraits" },
   { href: "/featured", label: "Real Weddings" },
-  { href: "/investment", label: "Investment" },
+  { href: "/investment", label: "Pricing" },
+  { href: "/portraits", label: "Portraits" },
+  { href: "/seniors-families", label: "Seniors & Families" },
   { href: "/about", label: "About" },
 ];

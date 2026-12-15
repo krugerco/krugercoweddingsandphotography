@@ -5,18 +5,32 @@ import Img from "../components/Img.astro";
 import Gallery from "../components/Gallery.astro";
 import PackageCards from "../components/PackageCards.astro";
 import { group, photo } from "../lib/photos";
+
+const couples = [
+  ...group("engagements", {
+    1: "Engaged couple sitting by a North Iowa pond at sunset",
+    2: "Engaged couple kissing on a wooden footbridge in fall",
+    3: "Couple portrait in bright fall color",
+    4: "Engaged couple laughing by a lake at dusk",
+    5: "Engaged couple with their puppy in tall prairie grass",
+    6: "Couple embracing at sunset by the water",
+    7: "Couple standing together on the rocks in fall",
+    8: "Couple holding their puppy at sunset",
+  }),
+  ...group("couples"),
+];
 ---
 <Base
-  title="Engagement, Senior & Family Photographer in North Iowa"
-  description="Engagement sessions, surprise proposals, senior portraits and family photos in Mason City, Clear Lake, Cedar Falls and across North Iowa. Natural, guided and fun."
-  breadcrumbs={[{ name: "Portraits", href: "/portraits" }]}
+  title="Engagement, Couples & Headshot Photographer in North Iowa"
+  description="Engagement sessions, surprise proposals, couples portraits and professional headshots in Mason City, Clear Lake, Cedar Falls and across North Iowa. Natural, guided and fun."
+  breadcrumbs={[{ name: "Portraits & Headshots", href: "/portraits" }]}
   overlay
 >
-  <Hero title="Portraits" script="couples · seniors · families" height="tall"
-    photos={[photo("couples", 5, "Couple embracing among fall trees"), photo("seniors", 13, "Senior girl in graduation stole"), photo("couples", 9, "Couple with their dog on the rocks")]} />
+  <Hero title="Portraits<br>&amp; headshots" script="couples · proposals · you" height="tall"
+    photos={[photo("engagements", 2, "Engaged couple kissing on a wooden footbridge in fall"), photo("engagements", 3, "Couple portrait in bright fall color"), photo("engagements", 1, "Engaged couple by a North Iowa pond at sunset")]} />
 
   <nav class="jump wrap" aria-label="Portrait types">
-    <a href="#couples">Engagements &amp; couples</a><a href="#proposals">Proposals</a><a href="#seniors">Seniors &amp; grads</a><a href="#families">Families</a>
+    <a href="#couples">Engagements &amp; couples</a><a href="#proposals">Proposals</a><a href="#headshots">Headshots &amp; portraits</a><a href="/seniors-families">Seniors &amp; families</a>
   </nav>
 
   <section class="section" id="couples">
@@ -28,9 +42,9 @@ import { group, photo } from "../lib/photos";
           <p class="lead">A relaxed hour (or a quick 30 minutes) together somewhere you love. We'll guide you into natural moments, never stiff poses, and you'll get photos for save-the-dates, the guest-book table and your walls.</p>
           <a class="btn solid" href="#couples-pricing">See session pricing</a>
         </div>
-        <Img photo={photo("couples", 2, "Engaged couple on a wooden boardwalk in fall")} ratio="land" class="reveal" />
+        <Img photo={photo("engagements", 4, "Engaged couple laughing by a lake at dusk")} ratio="land" class="reveal" />
       </div>
-      <div style="margin-top:64px"><Gallery photos={group("couples")} label="Engagement gallery" /></div>
+      <div style="margin-top:64px"><Gallery photos={couples} label="Engagement gallery" /></div>
       <div id="couples-pricing" style="margin-top:64px"><PackageCards categories={["weddings-couples"]} cta="book" /></div>
     </div>
   </section>
@@ -50,36 +64,18 @@ import { group, photo } from "../lib/photos";
     </div>
   </section>
 
-  <section class="section" id="seniors">
-    <div class="wrap">
-      <div class="center narrow">
-        <span class="script-kicker">class of next year</span>
-        <h2>Seniors &amp; grads</h2>
-        <p class="lead">High school seniors and college grads (including plenty of UNI Panthers). Outfit changes, favorite spots, sports and hobbies, and guided posing that actually feels like you.</p>
-      </div>
-      <div style="margin-top:56px"><Gallery photos={group("seniors")} label="Senior portrait gallery" /></div>
-      <h3 class="pk-h">High school seniors</h3>
-      <PackageCards categories={["seniors-hs"]} cta="book" />
-      <h3 class="pk-h">College grads</h3>
-      <PackageCards categories={["seniors-college"]} cta="book" />
-    </div>
-  </section>
-
-  <section class="section panel" id="families">
-    <div class="wrap">
-      <div class="split">
-        <div class="reveal">
-          <span class="script-kicker">all of you</span>
-          <h2>Family sessions</h2>
-          <p class="lead">Kids, grandparents, dogs: everyone's welcome. Sessions are relaxed and playful, at a park, your farm or your favorite spot in town.</p>
-          <a class="btn solid" href="/contact?type=Family">Plan a family session</a>
+  <section class="section" id="headshots">
+    <div class="wrap split">
+      <Img photo={photo("seniors", 7, "Individual portrait session in Iowa")} ratio="portrait" class="reveal" />
+      <div class="reveal">
+        <span class="script-kicker">just you</span>
+        <h2>Headshots &amp; personal portraits</h2>
+        <p class="lead">Clean, natural headshots for LinkedIn, your website or your realtor sign, plus personal portraits for milestones, birthdays and creative projects. Shot on location or in your office, with quick turnaround.</p>
+        <div class="btn-row" style="justify-content:flex-start">
+          <a class="btn solid" href="/contact?type=Headshots">Ask about headshots</a>
         </div>
-        <div class="pair">
-          <Img photo={photo("family", 1, "Family of three outdoors in North Iowa")} ratio="land" class="reveal" />
-          <Img ratio="portrait" label="Family photo coming soon" class="reveal" />
-        </div>
+        <p class="form-note" style="margin-top:20px">Need headshots for a whole team? <a href="https://krugercoproductions.com">Kruger Co. Productions</a> handles business shoots.</p>
       </div>
-      <div style="margin-top:64px"><PackageCards categories={["families"]} /></div>
     </div>
   </section>
 </Base>
@@ -87,5 +83,4 @@ import { group, photo } from "../lib/photos";
   .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; padding-top: 40px; padding-bottom: 8px; }
   .jump a { font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .jump a:hover { border-color: var(--ink); }
-  .pk-h { text-align: center; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 64px 0 28px; }
 </style>

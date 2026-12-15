@@ -1,38 +1,148 @@
 ---
+// Home page: built to sell weddings. Brides should be able to check a date or see prices from
+// the first screen. Seniors, families, portraits and headshots live on their own pages and
+// get one small strip at the bottom.
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Img from "../components/Img.astro";
 import Video from "../components/Video.astro";
+import Gallery from "../components/Gallery.astro";
+import PackageCards from "../components/PackageCards.astro";
 import FeaturedCards from "../components/FeaturedCards.astro";
 import Testimonials from "../components/Testimonials.astro";
-import { photo } from "../lib/photos";
+import { group, photo } from "../lib/photos";
+import { packagesIn } from "../lib/pricing";
 import { BUSINESS } from "../lib/site";
 
 // Drop a short, silent, looping clip in /public/media/ (or Cloudflare R2/Stream) and set it here
 // to swap the photo triptych for a background film, e.g. { mp4: "/media/hero.mp4", webm: "/media/hero.webm" }.
 const HERO_VIDEO: { mp4?: string; webm?: string } | undefined = undefined;
+
+const photoPk = await packagesIn("weddings-photo");
+const from = photoPk[0]?.price ?? "$2,000";
+
+const faq = [
+  { q: "How much does a wedding photographer cost in Iowa?", a: `Our wedding photography collections start at ${from} for 6 hours of coverage, with 8-hour and 12+ hour collections above that. Wedding films start at the same price, and booking photo and film together saves 10%. You can build your own package on our pricing page for an instant estimate.` },
+  { q: "Do you shoot weddings outside Mason City?", a: "Yes. We're based in Mason City and photograph weddings all over Iowa, including Clear Lake, Forest City, Charles City, Decorah, Cedar Falls and Waterloo, with no travel fee anywhere in Iowa. Weddings outside Iowa are welcome with a travel fee." },
+  { q: "How far ahead should we book our wedding photographer?", a: "Most North Iowa couples book 9 to 18 months ahead, and peak Saturdays from June to October go first. You can check your date in our booking portal in about a minute." },
+  { q: "Do you offer both photography and videography?", a: "Yes. One team covers photo and film, so your day has fewer vendors to coordinate. Booking both saves 10%, and drone coverage of your venue is included when weather and airspace allow." },
+  { q: "When do we get our wedding photos?", a: "You'll get a handful of sneak peeks within 48 hours, then a full online gallery with a print release and every edited image." },
+  { q: "Is an engagement session included?", a: "The Full Day photo collection includes one, and you can add an engagement session to any package or book one on its own." },
+];
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+const engagements = group("engagements", {
+  1: "Engaged couple sitting by a North Iowa pond at sunset",
+  2: "Engaged couple kissing on a wooden footbridge in fall",
+  4: "Engaged couple laughing by a lake at dusk",
+  5: "Engaged couple with their puppy in tall prairie grass",
+}).slice(0, 6);
 ---
 <Base
-  title="North Iowa Wedding Photographer & Videographer | Kruger Co. Weddings"
-  description="Documentary wedding photography and films from Mason City, Iowa. Serving Clear Lake, North Iowa, Cedar Falls and beyond. Engagements, seniors and families too."
+  title="Iowa Wedding Photographer & Videographer | Kruger Co. Weddings"
+  description={`Iowa wedding photographer and videographer based in Mason City. Documentary photos and films for couples across North Iowa, Clear Lake and Cedar Falls. Collections from ${from}. Check your date in a minute.`}
+  schema={[faqSchema]}
   overlay
 >
   <Hero
-    title="Honest,<br>joy-filled<br>stories"
-    script="told in photos & film"
-    photos={[photo("wedding", 2, "Black and white embrace between bride and groom"), photo("wedding", 9, "Bride and groom cheering after their gazebo ceremony"), photo("wedding", 11, "Bride and groom kissing downtown")]}
+    title="Your wedding,<br>as it felt"
+    script="Iowa wedding photo & film"
+    photos={[photo("wedding", 2, "Black and white embrace between bride and groom"), photo("ceremony", 1, "Bride and groom kneeling at the altar of a historic Iowa church"), photo("wedding", 11, "Bride and groom kissing downtown")]}
     video={HERO_VIDEO}
-  />
+  >
+    <div class="hero-cta">
+      <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
+      <a class="btn light" href="#pricing">See wedding pricing</a>
+    </div>
+  </Hero>
+
+  <section class="book-strip panel" aria-label="How booking works">
+    <ol class="wrap steps">
+      <li><span class="step-n">1</span><span><strong>Check your date.</strong> Pick your day in our booking portal. It takes about a minute.</span></li>
+      <li><span class="step-n">2</span><span><strong>Choose photo, film or both.</strong> Collections start at {from}, and both together saves 10%.</span></li>
+      <li><span class="step-n">3</span><span><strong>Lock it in.</strong> Lane follows up, usually the same day, to confirm your date and answer questions.</span></li>
+    </ol>
+  </section>
 
   <section class="section center intro">
     <div class="wrap narrow">
       <p class="mono" aria-hidden="true">K<span>c</span></p>
-      <p class="small-caps">Iowa wedding photographer &amp; filmmaker<br />based in Mason City · serving North Iowa</p>
+      <h2 class="small-caps h-seo">Iowa wedding photographer &amp; videographer<br />based in Mason City · serving all of Iowa</h2>
       <hr class="rule" />
-      <p class="lead">Our approach is simple: capture your day the way it actually <em>felt</em>. The happy tears, the loud laughs, the quiet glances in between. Documentary photos and cinematic films that never feel staged, from a team that makes you feel at ease the whole day.</p>
-      <a class="btn soft" href="/weddings">Discover the wedding experience</a>
+      <p class="lead">We capture your wedding the way it actually <em>felt</em>. The happy tears, the loud laughs, the quiet glances in between. Documentary photos and cinematic films that never feel staged, from a team that keeps you at ease and your timeline on track.</p>
+      <a class="btn soft" href="/weddings">See the wedding experience</a>
     </div>
   </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="pair">
+        <Img photo={photo("wedding", 4, "Bride embracing her father on the wedding day")} ratio="land" class="reveal" />
+        <Img photo={photo("ceremony", 1, "Bride and groom kneeling at the altar during a church wedding in Iowa")} ratio="tall" class="reveal" />
+      </div>
+      <div class="center narrow quote reveal">
+        <p class="big-quote">“Years from now, you won't remember the centerpieces. You'll remember who was there, and how it felt.”</p>
+        <p class="small-caps">Our promise: your day, exactly as it felt</p>
+      </div>
+      <div class="pair flip">
+        <Img photo={photo("wedding", 12, "Black and white portrait of a bride's cathedral veil in the city")} ratio="tall" class="reveal" />
+        <Img photo={photo("wedding", 16, "Bride laughing during the vows")} ratio="land" class="reveal" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel" id="pricing">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="script-kicker">wedding collections</span>
+        <h2>Simple, honest pricing</h2>
+        <p class="lead">Photography collections start at <strong>{from}</strong>. Film starts at the same price, and booking photo and film together saves 10%. No travel fees anywhere in Iowa.</p>
+      </div>
+      <h3 class="pk-h">Photography</h3>
+      <PackageCards categories={["weddings-photo"]} cta="book" label="Check your date" />
+      <h3 class="pk-h">Film</h3>
+      <PackageCards categories={["weddings-video"]} cta="book" label="Check your date" />
+      <div class="btn-row" style="margin-top:56px">
+        <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
+        <a class="btn" href="/investment#builder">Build your own package</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section film">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="script-kicker">photo + film</span>
+        <h2>Relive it in motion</h2>
+        <p class="lead">Your vows, the speeches, the first dance: hear them again. One team for photo and film, with drone aerials of your venue included.</p>
+      </div>
+      <div class="film-frame reveal">
+        <Video youtube="miNUol3YFX0" title="Iowa wedding recap film" />
+      </div>
+      <div class="center"><a class="btn" href="/weddings#films">Watch more wedding films</a></div>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap">
+      <div class="center"><span class="script-kicker">real love stories</span><h2>Featured weddings</h2></div>
+      <div style="margin-top:56px"><FeaturedCards limit={3} /></div>
+      <div class="center" style="margin-top:56px"><a class="btn soft" href="/featured">View more weddings</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="engagements">
+    <div class="wrap">
+      <div class="center narrow">
+        <span class="script-kicker">just engaged?</span>
+        <h2>Start with an engagement session</h2>
+        <p class="lead">A relaxed hour somewhere you love, for save-the-dates and a chance to get comfortable in front of the camera before the big day.</p>
+      </div>
+      <div style="margin-top:56px"><Gallery photos={engagements} label="Iowa engagement photos" /></div>
+      <div class="center" style="margin-top:48px"><a class="btn soft" href="/portraits#couples">Engagement sessions &amp; pricing</a></div>
+    </div>
+  </section>
+
+  <Testimonials featuredOnly limit={2} />
 
   <section class="section panel">
     <div class="wrap split">
@@ -48,66 +158,6 @@ const HERO_VIDEO: { mp4?: string; webm?: string } | undefined = undefined;
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <div class="pair">
-        <Img photo={photo("wedding", 4, "Bride embracing her father on the wedding day")} ratio="land" class="reveal" />
-        <Img photo={photo("wedding", 13, "Black and white wedding portrait")} ratio="tall" class="reveal" />
-      </div>
-      <div class="center narrow quote reveal">
-        <p class="big-quote">“Years from now, you won't remember the centerpieces. You'll remember who was there, and how it felt.”</p>
-        <p class="small-caps">Our promise: your day, exactly as it felt</p>
-      </div>
-      <div class="pair flip">
-        <Img photo={photo("wedding", 12, "Black and white portrait of a bride's cathedral veil in the city")} ratio="tall" class="reveal" />
-        <Img photo={photo("wedding", 16, "Bride laughing during the vows")} ratio="land" class="reveal" />
-      </div>
-    </div>
-  </section>
-
-  <section class="section panel film">
-    <div class="wrap">
-      <div class="center narrow">
-        <span class="script-kicker">photo + film</span>
-        <h2>Relive it in motion</h2>
-        <p class="lead">Your vows, the speeches, the first dance: hear them again. Book photo and film together and save 10%, with drone aerials included free.</p>
-      </div>
-      <div class="film-frame reveal">
-        <Video youtube="miNUol3YFX0" title="Wedding recap film" />
-      </div>
-      <div class="center"><a class="btn" href="/weddings#films">Explore wedding films</a></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="center"><span class="script-kicker">real love stories</span><h2>Featured galleries</h2></div>
-      <div style="margin-top:56px"><FeaturedCards limit={3} /></div>
-      <div class="center" style="margin-top:56px"><a class="btn soft" href="/featured">View more galleries</a></div>
-    </div>
-  </section>
-
-  <Testimonials featuredOnly limit={2} />
-
-  <section class="section panel">
-    <div class="wrap">
-      <div class="center"><span class="script-kicker">what we do</span><h2>Ways to work together</h2></div>
-      <div class="svc">
-        {[
-          { href: "/weddings", t: "Weddings", s: "Photo · Film · Both", p: photo("wedding", 8, "Bride and groom portrait") },
-          { href: "/portraits#couples", t: "Engagements", s: "Couples · Proposals", p: photo("couples", 1, "Engaged couple in fall leaves") },
-          { href: "/portraits#seniors", t: "Seniors & Families", s: "Grads · Families", p: photo("seniors", 3, "Senior portrait in a historic hallway") },
-        ].map((c) => (
-          <a class="svc-card reveal" href={c.href}>
-            <Img photo={c.p} ratio="tall" sizes="(min-width: 860px) 360px, 90vw" />
-            <span class="svc-t">{c.t}</span>
-            <span class="small-caps">{c.s}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
     <div class="wrap split wide-img">
       <Img photo={photo("wedding", 5, "Groom's hands holding the bride's hands with rings")} ratio="land" class="reveal" />
       <div class="lines reveal">
@@ -116,12 +166,21 @@ const HERO_VIDEO: { mp4?: string; webm?: string } | undefined = undefined;
         <p class="script">tight hugs,</p>
         <p class="script">&amp; happy tears</p>
         <p>with care</p>
-        <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Inquire about your date</a>
+        <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
       </div>
     </div>
   </section>
 
-  <section class="section tight panel center">
+  <section class="section panel">
+    <div class="wrap narrow">
+      <div class="center"><span class="kicker">Good to know</span><h2>Iowa wedding questions</h2></div>
+      <div class="faq">
+        {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight center">
     <div class="wrap">
       <p class="small-caps">Proudly photographing weddings across</p>
       <p class="towns">
@@ -135,24 +194,56 @@ const HERO_VIDEO: { mp4?: string; webm?: string } | undefined = undefined;
       </p>
     </div>
   </section>
+
+  <section class="section tight panel" aria-label="Other sessions">
+    <div class="wrap">
+      <p class="small-caps center">Also photographing</p>
+      <div class="also">
+        {[
+          { href: "/seniors-families", t: "Seniors & Families", s: "Grads · Families", p: photo("seniors", 3, "Senior portrait in a historic hallway") },
+          { href: "/portraits", t: "Portraits & Headshots", s: "Couples · Proposals · Headshots", p: photo("engagements", 3, "Couple portrait in bright fall color") },
+        ].map((c) => (
+          <a class="also-card" href={c.href}>
+            <Img photo={c.p} ratio="square" sizes="(min-width: 860px) 160px, 30vw" />
+            <span class="also-txt"><span class="also-t">{c.t}</span><span class="small-caps">{c.s}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .book-strip { padding: 28px 0; }
+  .steps { list-style: none; margin: 0 auto; display: grid; gap: 18px; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; font-size: 16.5px; color: var(--ink-soft); }
+  .steps strong { color: var(--ink); font-weight: 500; }
+  .step-n { flex: none; width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-content: center; font: 400 18px/1 var(--serif); color: var(--ink); }
+  .h-seo { font-weight: 400; margin: 0; }
   .mono { font: 300 64px/1 var(--serif); letter-spacing: -.02em; margin: 0 0 14px; }
   .mono span { font-size: .55em; margin-left: -2px; }
   .quote { padding: clamp(56px, 8vw, 110px) 0; }
   .big-quote { font: italic 300 clamp(26px, 3.2vw, 40px)/1.35 var(--serif); margin-bottom: 18px; }
   .film-frame { max-width: 1040px; margin: 48px auto; }
-  .svc { display: grid; gap: 32px; margin-top: 56px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .svc-card { text-decoration: none; text-align: center; display: grid; gap: 8px; }
-  .svc-t { font: 300 28px/1.2 var(--serif); text-transform: uppercase; letter-spacing: .16em; margin-top: 18px; }
-  .svc-card :global(img) { transition: transform 1.2s var(--ease); }
-  .svc-card:hover :global(img) { transform: scale(1.03); }
+  .pk-h { text-align: center; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 56px 0 28px; }
   .lines { text-align: center; }
   .lines p { margin: 0; font: 300 clamp(26px, 3vw, 38px)/1.25 var(--serif); text-transform: uppercase; letter-spacing: .16em; }
   .lines .script { font: 400 clamp(40px, 5vw, 64px)/1.15 var(--script); text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
   .lines .btn { margin-top: 36px; }
+  .faq { margin-top: 40px; }
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; font: 400 21px/1.4 var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  summary::after { content: "+"; font-family: var(--sans); font-weight: 300; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 14px 0 0; color: var(--ink-soft); }
   .towns { font: italic 300 clamp(20px, 2.2vw, 26px)/1.8 var(--serif); margin: 10px 0 0; }
   .towns a { text-decoration: none; border-bottom: 1px solid var(--line); }
   .towns a:hover { border-color: var(--ink); }
+  .also { display: grid; gap: 16px; margin: 24px auto 0; max-width: 900px; }
+  @media (min-width: 760px) { .also { grid-template-columns: 1fr 1fr; } }
+  .also-card { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; text-decoration: none; background: #fff; padding: 12px; }
+  .also-txt { display: grid; gap: 6px; }
+  .also-t { font: 300 22px/1.2 var(--serif); text-transform: uppercase; letter-spacing: .12em; }
 </style>

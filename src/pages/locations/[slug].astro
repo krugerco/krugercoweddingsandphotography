@@ -20,7 +20,7 @@ const gallery = group("wedding").filter((p) => p !== hero).slice(0, 9);
 const service = {
   "@context": "https://schema.org", "@type": "Service", serviceType: "Wedding photography and videography",
   name: d.title, description: d.description, provider: { "@id": new URL("/#business", Astro.site).toString() },
-  areaServed: { "@type": "Place", name: d.town === "North Iowa" ? "North Iowa" : `${d.town}, IA` },
+  areaServed: { "@type": "Place", name: d.town === "North Iowa" || d.town === "Iowa" ? d.town : `${d.town}, IA` },
 };
 ---
 <Base title={d.title} description={d.description} schema={[service]} overlay

@@ -1,14 +1,39 @@
 ---
 import { BUSINESS } from "../lib/site";
+import { packagesIn } from "../lib/pricing";
 interface Props { extra?: object[] }
 const site = Astro.site!.toString().replace(/\/$/, "");
+// Real prices from Lane's admin, so search engines and AI answers quote the same numbers as the site.
+const toNum = (p: string) => Number(p.replace(/[^0-9.]/g, "")) || undefined;
+const catalog = async (name: string, url: string, ...cats: string[]) => ({
+  "@type": "OfferCatalog",
+  name,
+  url: `${site}${url}`,
+  itemListElement: (await packagesIn(...cats)).map((p) => ({
+    "@type": "Offer",
+    name: `${p.name} (${p.duration_label})`,
+    price: toNum(p.price),
+    priceCurrency: "USD",
+    url: `${site}${url}`,
+    itemOffered: { "@type": "Service", name: p.name, description: p.features.join("; "), areaServed: "Iowa" },
+  })),
+});
+const catalogs = [
+  await catalog("Wedding photography collections", "/investment", "weddings-photo"),
+  await catalog("Wedding film collections", "/investment", "weddings-video"),
+  await catalog("Engagement & couples sessions", "/portraits#couples", "weddings-couples"),
+  await catalog("High school senior sessions", "/seniors-families#seniors", "seniors-hs"),
+  await catalog("College grad sessions", "/seniors-families#seniors", "seniors-college"),
+  await catalog("Family sessions", "/seniors-families#families", "families"),
+];
 const biz = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${site}/#business`,
   name: BUSINESS.name,
   alternateName: "Kruger Co. Productions — Weddings",
-  description: "Documentary-style wedding photography, wedding films, engagement, senior and family portraits in Mason City, Clear Lake and across North Iowa.",
+  description: "Iowa wedding photographer and videographer based in Mason City. Documentary-style wedding photography and wedding films for couples in Clear Lake, North Iowa, Cedar Falls, Waterloo and across Iowa, plus engagement, senior, family and headshot sessions. Wedding collections start at $2,000; photo + film together saves 10%; no travel fees in Iowa.",
+  slogan: "Honest, joy-filled wedding stories in photos and film",
   url: site,
   telephone: BUSINESS.phone,
   email: BUSINESS.email,
@@ -19,8 +44,10 @@ const biz = {
   areaServed: BUSINESS.areaServed.map((n) => ({ "@type": "Place", name: `${n}${n === "Iowa" || n === "North Iowa" ? "" : ", IA"}` })),
   founder: { "@type": "Person", name: BUSINESS.owner },
   parentOrganization: { "@type": "Organization", name: BUSINESS.parent.name, url: BUSINESS.parent.url },
-  sameAs: [BUSINESS.parent.url],
-  knowsAbout: ["Wedding photography", "Wedding videography", "Engagement photography", "Senior portraits", "Family photography"],
+  sameAs: [BUSINESS.parent.url, BUSINESS.instagram, BUSINESS.unscripted],
+  knowsAbout: ["Wedding photography", "Wedding videography", "Wedding films", "Engagement photography", "Proposal photography", "Senior portraits", "Family photography", "Headshots", "Drone photography"],
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Weddings & portraits", itemListElement: catalogs },
+  potentialAction: { "@type": "ReserveAction", name: "Check your wedding date", target: BUSINESS.bookUrl },
 };
 const data = [biz, ...(Astro.props.extra ?? [])];
 ---

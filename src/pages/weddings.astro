@@ -9,6 +9,7 @@ import FeaturedCards from "../components/FeaturedCards.astro";
 import Testimonials from "../components/Testimonials.astro";
 import QuoteBuilder from "../components/QuoteBuilder.astro";
 import { group, photo } from "../lib/photos";
+import { BUSINESS } from "../lib/site";
 
 const faq = [
   { q: "How far ahead should we book?", a: "Most North Iowa couples book 9 to 18 months out. Peak Saturdays from June to October go first. Check your date in our booking portal; it only takes a minute." },
@@ -18,17 +19,22 @@ const faq = [
   { q: "Do you offer engagement sessions?", a: "Yes! The Full Day photo collection includes one, and you can add one to any package." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
-const gallery = group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" });
+const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in Iowa"), ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
 ---
 <Base
-  title="Iowa Wedding Photography & Films"
+  title="Iowa Wedding Photography & Videography"
   description="Documentary wedding photography and cinematic wedding films in North Iowa. Photo, film or both, with instant package pricing. Based in Mason City, serving all of Iowa."
   schema={[faqSchema]}
   breadcrumbs={[{ name: "Weddings", href: "/weddings" }]}
   overlay
 >
   <Hero title="Wedding<br>photography<br>&amp; film" script="intentional & unscripted" height="tall"
-    photos={[photo("wedding", 6, "Black and white kiss on the wedding day"), photo("wedding", 7, "Garden gazebo wedding ceremony"), photo("wedding", 17, "Couple smiling together after the ceremony")]} />
+    photos={[photo("wedding", 6, "Black and white kiss on the wedding day"), photo("ceremony", 1, "Bride and groom kneeling at the altar of a historic Iowa church"), photo("wedding", 17, "Couple smiling together after the ceremony")]}>
+    <div class="btn-row" style="justify-content:flex-start;margin-top:28px">
+      <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
+      <a class="btn light" href="#pricing">See pricing</a>
+    </div>
+  </Hero>
 
   <section class="section center">
     <div class="wrap narrow">
@@ -61,7 +67,7 @@ const gallery = group("wedding", { 1: "Bride and groom walking to their garden c
   <section class="section">
     <div class="wrap">
       <div class="center"><span class="script-kicker">wedding favorites</span><h2>The gallery</h2></div>
-      <div style="margin-top:56px"><Gallery photos={gallery} label="Wedding photo gallery" placeholders={2} /></div>
+      <div style="margin-top:56px"><Gallery photos={gallery} label="Wedding photo gallery" /></div>
     </div>
   </section>
 
@@ -80,13 +86,13 @@ const gallery = group("wedding", { 1: "Bride and groom walking to their garden c
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="pricing">
     <div class="wrap">
       <div class="center"><span class="kicker">Investment</span><h2>Wedding collections</h2><p class="lead narrow">Choose a collection or build your own below for an instant estimate.</p></div>
       <h3 class="pk-h">Photography</h3>
-      <PackageCards categories={["weddings-photo"]} />
+      <PackageCards categories={["weddings-photo"]} cta="book" label="Check your date" />
       <h3 class="pk-h">Film</h3>
-      <PackageCards categories={["weddings-video"]} />
+      <PackageCards categories={["weddings-video"]} cta="book" label="Check your date" />
     </div>
   </section>
 

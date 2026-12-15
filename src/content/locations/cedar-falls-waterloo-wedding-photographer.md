@@ -15,7 +15,7 @@ nearby: ["north-iowa-wedding-photographer", "decorah-wedding-photographer", "mas
 ---
 ## UNI alumni weddings
 
-Met at UNI? We'd love to bring you back to campus for engagement photos or a quick stop at the Campanile on your wedding day. We know campus well from years of [senior and grad sessions](/portraits#seniors).
+Met at UNI? We'd love to bring you back to campus for engagement photos or a quick stop at the Campanile on your wedding day. We know campus well from years of [senior and grad sessions](/seniors-families#seniors).
 
 ## Photo and film across the Cedar Valley
 

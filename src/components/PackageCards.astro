@@ -2,8 +2,8 @@
 // Package cards pulled live from Lane's admin (krugercoproductions.com) at build time.
 import { packagesIn } from "../lib/pricing";
 import { BUSINESS } from "../lib/site";
-interface Props { categories: string[]; cta?: "inquire" | "book" }
-const { categories, cta = "inquire" } = Astro.props;
+interface Props { categories: string[]; cta?: "inquire" | "book"; label?: string; inquireHref?: string }
+const { categories, cta = "inquire", label, inquireHref = "/contact" } = Astro.props;
 const pkgs = await packagesIn(...categories);
 ---
 <div class="pk">
@@ -14,8 +14,8 @@ const pkgs = await packagesIn(...categories);
       <h3 class="pk-name">{p.name}</h3>
       <p class="pk-price">{p.price}</p>
       <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
-      <a class="btn" href={cta === "book" ? (p.cta_url || BUSINESS.bookUrl) : "/contact"} target={cta === "book" ? "_blank" : undefined} rel={cta === "book" ? "noopener" : undefined}>
-        {cta === "book" ? "Book this session" : "Inquire"}
+      <a class="btn" href={cta === "book" ? (p.cta_url || BUSINESS.bookUrl) : inquireHref} target={cta === "book" ? "_blank" : undefined} rel={cta === "book" ? "noopener" : undefined}>
+        {label ?? (cta === "book" ? "Book this session" : "Inquire")}
       </a>
     </article>
   ))}
