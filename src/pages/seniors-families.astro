@@ -39,9 +39,9 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
       <div class="center narrow">
         <span class="script-kicker">class of next year</span>
         <h2>Senior pictures &amp; grads</h2>
-        <p class="lead">High school seniors and college grads (UNI Panthers, Iowa State Cyclones and more). Outfit changes, favorite spots, sports and hobbies, and guided posing that actually feels like you.</p>
+        <p class="lead">High school seniors and college grads, from UNI to Iowa State. Guided posing that feels like you.</p>
       </div>
-      <div style="margin-top:56px"><Gallery photos={group("seniors")} label="Senior portrait gallery" /></div>
+      <div class="mt"><Gallery photos={group("seniors")} label="Senior portrait gallery" show={8} /></div>
       <h3 class="pk-h">High school seniors</h3>
       <PackageCards categories={["seniors-hs"]} cta="book" />
       <h3 class="pk-h">College grads</h3>
@@ -55,7 +55,7 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
         <div class="reveal">
           <span class="script-kicker">all of you</span>
           <h2>Family sessions</h2>
-          <p class="lead">Kids, grandparents, dogs: everyone's welcome. Sessions are relaxed and playful, at a park, your farm or your favorite spot in town.</p>
+          <p class="lead">Kids, grandparents and dogs welcome, at a park, your farm or a favorite spot.</p>
           <a class="btn solid" href="/contact?type=Family">Plan a family session</a>
         </div>
         <div class="pair">
@@ -63,7 +63,7 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
           <Img photo={photo("family", 2, "Family photo session in Mason City")} ratio="land" class="reveal" />
         </div>
       </div>
-      <div style="margin-top:64px"><PackageCards categories={["families"]} inquireHref="/contact?type=Family" /></div>
+      <div class="mt"><PackageCards categories={["families"]} inquireHref="/contact?type=Family" /></div>
     </div>
   </section>
 
@@ -77,15 +77,3 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
     </div>
   </section>
 </Base>
-<style>
-  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; padding-top: 40px; padding-bottom: 8px; }
-  .jump a { font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .jump a:hover { border-color: var(--ink); }
-  .pk-h { text-align: center; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 64px 0 28px; }
-  .faq { margin-top: 40px; }
-  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-  summary { cursor: pointer; font: 400 21px/1.4 var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-  summary::after { content: "+"; font-family: var(--sans); font-weight: 300; }
-  details[open] summary::after { content: "–"; }
-  details p { margin: 14px 0 0; color: var(--ink-soft); }
-</style>

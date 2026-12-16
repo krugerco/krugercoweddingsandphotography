@@ -35,7 +35,7 @@ const couples = [
     photos={[photo("engagements", 2, "Engaged couple kissing on a wooden footbridge in fall"), photo("engagements", 3, "Couple portrait in bright fall color"), photo("engagements", 1, "Engaged couple by a North Iowa pond at sunset")]} />
 
   <nav class="jump wrap" aria-label="Portrait types">
-    <a href="#couples">Engagements &amp; couples</a><a href="#proposals">Proposals</a><a href="#headshots">Headshots &amp; portraits</a><a href="/seniors-families">Seniors &amp; families</a>
+    <a href="#couples">Engagements</a><a href="#proposals">Proposals</a><a href="#headshots">Headshots</a><a href="/seniors-families">Seniors &amp; families</a>
   </nav>
 
   <section class="section" id="couples">
@@ -44,13 +44,13 @@ const couples = [
         <div class="reveal">
           <span class="script-kicker">engagements</span>
           <h2>Couples sessions</h2>
-          <p class="lead">A relaxed hour (or a quick 30 minutes) together somewhere you love. We'll guide you into natural moments, never stiff poses, and you'll get photos for save-the-dates, the guest-book table and your walls.</p>
+          <p class="lead">A relaxed session somewhere you love. Natural moments, never stiff poses.</p>
           <a class="btn solid" href="#couples-pricing">See session pricing</a>
         </div>
         <Img photo={photo("engagements", 4, "Engaged couple laughing by a lake at dusk")} ratio="land" class="reveal" />
       </div>
-      <div style="margin-top:64px"><Gallery photos={couples} label="Engagement gallery" /></div>
-      <div id="couples-pricing" style="margin-top:64px"><PackageCards categories={["weddings-couples"]} cta="book" /></div>
+      <div class="mt"><Gallery photos={couples} label="Engagement gallery" show={6} /></div>
+      <div id="couples-pricing" class="mt"><PackageCards categories={["weddings-couples"]} cta="book" /></div>
     </div>
   </section>
 
@@ -60,12 +60,12 @@ const couples = [
         <div class="reveal">
           <span class="script-kicker">surprise!</span>
           <h2>Proposal photography</h2>
-          <p class="lead">Popping the question? We'll help plan the spot and the timing, stay hidden until the big moment, and then roll right into a mini session while the happy tears are still fresh.</p>
+          <p class="lead">We help plan it, stay hidden, then catch the yes and a mini session after.</p>
           <a class="btn" href="/featured/spring-surprise-proposal">See a real proposal</a>
         </div>
         <Img photo={photo("proposal", 3, "Man on one knee proposing in a spring park")} ratio="land" class="reveal" />
       </div>
-      <div style="margin-top:64px"><Gallery photos={group("proposal")} label="Proposal gallery" /></div>
+      <div class="mt"><Gallery photos={group("proposal")} label="Proposal gallery" show={6} /></div>
     </div>
   </section>
 
@@ -75,7 +75,7 @@ const couples = [
       <div class="reveal">
         <span class="script-kicker">just you</span>
         <h2>Headshots &amp; personal portraits</h2>
-        <p class="lead">Clean, natural headshots for LinkedIn, your website or your realtor sign, plus personal portraits for milestones, birthdays and creative projects. Shot on location or in your office, with quick turnaround.</p>
+        <p class="lead">Natural headshots for LinkedIn, your website or your sign, with quick turnaround.</p>
         <div class="btn-row" style="justify-content:flex-start">
           <a class="btn solid" href="/contact?type=Headshots">Ask about headshots</a>
         </div>
@@ -84,8 +84,3 @@ const couples = [
     </div>
   </section>
 </Base>
-<style>
-  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; padding-top: 40px; padding-bottom: 8px; }
-  .jump a { font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .jump a:hover { border-color: var(--ink); }
-</style>

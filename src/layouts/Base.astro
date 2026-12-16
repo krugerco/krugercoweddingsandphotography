@@ -68,22 +68,35 @@ const year = new Date().getFullYear();
   </header>
   <div class="menu" id="menu" hidden data-menu>
     <nav aria-label="Mobile">
-      <a href="/">Home</a>
-      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a href="/kind-words">Kind Words</a>
-      <a href="/contact">Inquire</a>
+      <p class="menu-h">Weddings</p>
+      <a href="/weddings">Wedding photo &amp; film</a>
+      <a href="/featured">Real weddings</a>
+      <a href="/investment">Pricing</a>
+      <p class="menu-h">Portraits</p>
+      <a href="/portraits">Engagements &amp; headshots</a>
+      <a href="/seniors-families">Seniors &amp; families</a>
+      <p class="menu-h">Kruger Co.</p>
+      <a href="/about">About Lane</a>
+      <a href="/contact">Contact</a>
     </nav>
-    <a class="btn" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
-    <p class="menu-meta"><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a></p>
+    <div class="menu-foot">
+      <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
+      <a class="menu-tel" href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
+    </div>
   </div>
 
   <main id="main"><slot /></main>
+
+  <nav class="mbar" aria-label="Quick links">
+    <a href="/investment">Pricing</a>
+    <a href="/contact">Inquire</a>
+    <a class="mbar-cta" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
+  </nav>
 
   <footer class="site-ft">
     <section class="ft-cta wrap center">
       <span class="script-kicker">let's chat</span>
       <h2>Tell us about your day</h2>
-      <p class="lead narrow">Dates fill up a year or more ahead across North Iowa. Check your date in seconds, or send a note and Lane will usually reply the same day.</p>
       <div class="btn-row">
         <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
         <a class="btn" href="/contact">Send an inquiry</a>
@@ -92,32 +105,31 @@ const year = new Date().getFullYear();
     <div class="ft-grid wrap">
       <div>
         <p class="ft-brand">Kruger Co.</p>
-        <p class="small-caps">Mason City, Iowa · Serving North Iowa &amp; beyond</p>
-        <p><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a><br /><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>
+        <p class="ft-contact"><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a><br /><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a><br />Mason City, Iowa</p>
       </div>
-      <nav aria-label="Footer">
-        <p class="small-caps">Explore</p>
-        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+      <nav class="ft-links" aria-label="Footer">
+        <a href="/weddings">Weddings</a>
+        <a href="/featured">Real Weddings</a>
+        <a href="/investment">Pricing</a>
+        <a href="/portraits">Portraits</a>
+        <a href="/seniors-families">Seniors &amp; Families</a>
+        <a href="/about">About</a>
         <a href="/kind-words">Kind Words</a>
         <a href="/contact">Contact</a>
         <a href={BUSINESS.instagram} target="_blank" rel="noopener">Instagram</a>
       </nav>
-      <nav aria-label="Areas we serve">
-        <p class="small-caps">Where we shoot</p>
-        <a href="/locations/north-iowa-wedding-photographer">North Iowa</a>
-        <a href="/locations/mason-city-wedding-photographer">Mason City</a>
-        <a href="/locations/clear-lake-wedding-photographer">Clear Lake</a>
-        <a href="/locations/forest-city-wedding-photographer">Forest City</a>
-        <a href="/locations/charles-city-wedding-photographer">Charles City</a>
-        <a href="/locations/decorah-wedding-photographer">Decorah</a>
-        <a href="/locations/cedar-falls-waterloo-wedding-photographer">Cedar Falls &amp; Waterloo</a>
-      </nav>
-      <div>
-        <p class="small-caps">Business &amp; video work</p>
-        <p>Commercial video, brand photography and events live at <a href={BUSINESS.parent.url}>Kruger Co. Productions</a>.</p>
-      </div>
     </div>
-    <p class="ft-legal wrap">© {year} Kruger Co. Productions LLC · Iowa wedding photographer &amp; videographer</p>
+    <nav class="ft-towns wrap" aria-label="Areas we serve">
+      <span>Weddings across</span>
+      <a href="/locations/north-iowa-wedding-photographer">North Iowa</a>
+      <a href="/locations/mason-city-wedding-photographer">Mason City</a>
+      <a href="/locations/clear-lake-wedding-photographer">Clear Lake</a>
+      <a href="/locations/forest-city-wedding-photographer">Forest City</a>
+      <a href="/locations/charles-city-wedding-photographer">Charles City</a>
+      <a href="/locations/decorah-wedding-photographer">Decorah</a>
+      <a href="/locations/cedar-falls-waterloo-wedding-photographer">Cedar Falls &amp; Waterloo</a>
+    </nav>
+    <p class="ft-legal wrap">© {year} Kruger Co. Productions LLC · Business video &amp; brand work at <a href={BUSINESS.parent.url}>Kruger Co. Productions</a></p>
   </footer>
 
   <style>
@@ -140,27 +152,53 @@ const year = new Date().getFullYear();
     .hd-burger span:not(.sr-only) { width: 26px; height: 1px; background: currentColor; display: block; transition: transform .3s; }
     .hd-burger[aria-expanded="true"] span:nth-of-type(2) { transform: translateY(4px) rotate(45deg); }
     .hd-burger[aria-expanded="true"] span:nth-of-type(3) { transform: translateY(-4px) rotate(-45deg); }
-    .menu { position: fixed; inset: 0; z-index: 40; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 100px 24px 40px; }
+    .menu { position: fixed; inset: 0; z-index: 40; background: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 92px var(--gutter) calc(28px + env(safe-area-inset-bottom)); overflow-y: auto; }
     .menu[hidden] { display: none; }
-    .menu nav { display: grid; gap: 14px; text-align: center; }
-    .menu nav a { font: 300 30px/1.2 var(--serif); text-transform: uppercase; letter-spacing: .16em; text-decoration: none; }
-    .menu-meta { font-family: var(--sans); font-size: 14px; letter-spacing: .1em; }
+    .menu nav { display: grid; }
+    .menu-h { font: 400 11px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 22px 0 6px; }
+    .menu-h:first-child { margin-top: 4px; }
+    .menu nav a { font: 400 24px/1.2 var(--serif); text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .menu-foot { display: grid; gap: 14px; justify-items: center; padding-top: 28px; }
+    .menu-foot .btn { width: 100%; }
+    .menu-tel { font: 400 14px/1 var(--sans); letter-spacing: .12em; text-decoration: none; padding: 10px; }
     body.menu-open .site-hd { background: #fff; color: var(--ink); }
     body.menu-open { overflow: hidden; }
+    @media (max-width: 640px) { .hd-in { padding-top: 12px; padding-bottom: 12px; } .wm-main { font-size: 22px; } .wm-sub { font-size: 8.5px; margin-top: 5px; } }
+
+    /* Thumb-reach action bar on phones */
+    .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: grid; grid-template-columns: 1fr 1fr 1.6fr;
+      background: rgba(255,255,255,.97); backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+      transform: translateY(110%); transition: transform .35s var(--ease); }
+    .mbar.is-on { transform: none; }
+    .mbar a { display: grid; place-content: center; min-height: 56px; font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .18em; text-decoration: none; }
+    .mbar a + a { border-left: 1px solid var(--line); }
+    .mbar .mbar-cta { background: var(--green); color: #fff; border: 0; }
+    body.menu-open .mbar { transform: translateY(110%); }
+    @media (max-width: 859px) { body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); } }
+    @media (min-width: 860px) { .mbar { display: none; } }
 
     .site-ft { border-top: 1px solid var(--line); }
-    .ft-cta { padding: var(--space) var(--gutter); }
-    .ft-grid { display: grid; gap: 40px; padding-top: 56px; padding-bottom: 40px; border-top: 1px solid var(--line); font-size: 16px; }
-    @media (min-width: 760px) { .ft-grid { grid-template-columns: 1.3fr 1fr 1fr 1.3fr; } }
-    .ft-grid nav { display: grid; gap: 6px; align-content: start; }
+    .ft-cta { padding: var(--space) var(--gutter) calc(var(--space) * .7); }
+    .ft-cta .btn-row { margin-top: 24px; }
+    .ft-grid { display: grid; gap: 28px; padding-top: 44px; padding-bottom: 28px; border-top: 1px solid var(--line); font-size: 16px; }
+    @media (min-width: 760px) { .ft-grid { grid-template-columns: 1fr 2fr; } }
     .ft-grid a { text-decoration: none; }
     .ft-grid a:hover { text-decoration: underline; }
-    .ft-brand { font: 300 26px/1 var(--serif); text-transform: uppercase; letter-spacing: .2em; margin-bottom: 14px; }
-    .ft-legal { font: 400 11px/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); padding-bottom: 40px; }
+    .ft-brand { font: 300 24px/1 var(--serif); text-transform: uppercase; letter-spacing: .2em; margin-bottom: 12px; }
+    .ft-contact { margin: 0; }
+    .ft-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; align-content: start; }
+    @media (min-width: 760px) { .ft-links { grid-template-columns: repeat(3, 1fr); } }
+    .ft-links a { padding: 6px 0; }
+    .ft-towns { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 400 12px/1.8 var(--sans); letter-spacing: .06em; color: var(--ink-soft); padding-bottom: 20px; }
+    .ft-towns span { color: var(--mut); }
+    .ft-towns a { text-decoration: none; }
+    .ft-towns a:hover { text-decoration: underline; }
+    .ft-legal { font: 400 11px/1.6 var(--sans); letter-spacing: .08em; color: var(--mut); padding-bottom: 32px; }
   </style>
   <script>
     const hd = document.querySelector<HTMLElement>("[data-header]")!;
-    const onScroll = () => hd.classList.toggle("is-scrolled", scrollY > 40);
+    const bar = document.querySelector<HTMLElement>(".mbar");
+    const onScroll = () => { hd.classList.toggle("is-scrolled", scrollY > 40); bar?.classList.toggle("is-on", scrollY > 320); };
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
     const btn = document.querySelector<HTMLButtonElement>("[data-menu-btn]")!;

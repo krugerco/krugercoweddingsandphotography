@@ -6,7 +6,7 @@ interface Props { categories: string[]; cta?: "inquire" | "book"; label?: string
 const { categories, cta = "inquire", label, inquireHref = "/contact" } = Astro.props;
 const pkgs = await packagesIn(...categories);
 ---
-<div class="pk">
+<div class:list={["pk", pkgs.length > 1 && "is-row"]}>
   {pkgs.map((p) => (
     <article class:list={["pk-card reveal", p.featured && "is-feat"]}>
       {p.featured ? <span class="pk-flag">Most loved</span> : null}
@@ -22,11 +22,19 @@ const pkgs = await packagesIn(...categories);
 </div>
 <style>
   .pk { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  /* Phones: swipe sideways through the cards instead of scrolling past a tall stack */
+  @media (max-width: 759px) {
+    .pk.is-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px var(--gutter) 8px;
+      margin: 0 calc(var(--gutter) * -1); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pk.is-row::-webkit-scrollbar { display: none; }
+    .pk.is-row .pk-card { flex: 0 0 82%; scroll-snap-align: center; }
+    .pk-card { padding: 34px 22px 26px; }
+  }
   .pk-card { position: relative; background: #fff; border: 1px solid var(--line); padding: 44px 32px 36px; text-align: center; display: flex; flex-direction: column; }
   .pk-card.is-feat { border-color: var(--ink); }
   .pk-flag { position: absolute; top: -11px; left: 50%; translate: -50% 0; background: var(--ink); color: #fff; font: 400 10px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; padding: 6px 14px; }
   .pk-dur { font: 400 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .26em; color: var(--mut); margin: 0 0 10px; }
-  .pk-name { font: 300 30px/1.1 var(--serif); text-transform: uppercase; letter-spacing: .12em; }
+  .pk-name { font: 300 clamp(24px, 3vw, 30px)/1.1 var(--serif); text-transform: uppercase; letter-spacing: .12em; }
   .pk-price { font: italic 300 26px/1 var(--serif); color: var(--ink-soft); margin: 4px 0 22px; }
   .pk-card ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; font-size: 16.5px; color: var(--ink-soft); flex: 1; }
   .pk-card li + li { border-top: 1px solid var(--line); padding-top: 10px; }

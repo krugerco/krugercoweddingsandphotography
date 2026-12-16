@@ -39,8 +39,8 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
   <section class="section center">
     <div class="wrap narrow">
       <span class="kicker">The experience</span>
-      <h2>Present, calm &amp; a little bit invisible</h2>
-      <p class="lead">We document your wedding as it unfolds, stepping in with gentle direction only when it helps: family photos, golden-hour portraits, the grand exit. You get to actually enjoy your day, and the photos and films show it.</p>
+      <h2>Calm, present &amp; a little invisible</h2>
+      <p class="lead">You enjoy your day. We catch it as it happens, with gentle direction only when it helps.</p>
     </div>
   </section>
 
@@ -51,14 +51,14 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
         <div class="reveal">
           <span class="script-kicker">every collection includes</span>
           <ul class="incl">
-            <li>Online gallery with print release &amp; unlimited hi-res images</li>
+            <li>Online gallery &amp; print release</li>
             <li>48-hour sneak peeks</li>
-            <li>Drone coverage of your venue (weather &amp; airspace permitting)</li>
-            <li>Timeline planning &amp; a venue walk-through when needed</li>
-            <li>No travel fees anywhere in Iowa</li>
-            <li>10% off when you book photo + film together</li>
+            <li>Drone shots of your venue</li>
+            <li>Timeline planning help</li>
+            <li>No travel fees in Iowa</li>
+            <li>10% off photo + film</li>
           </ul>
-          <a class="btn solid" href="#builder">Build your package</a>
+          <a class="btn solid" href="#pricing">See pricing</a>
         </div>
       </div>
     </div>
@@ -67,7 +67,7 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
   <section class="section">
     <div class="wrap">
       <div class="center"><span class="script-kicker">wedding favorites</span><h2>The gallery</h2></div>
-      <div style="margin-top:56px"><Gallery photos={gallery} label="Wedding photo gallery" /></div>
+      <div class="mt"><Gallery photos={gallery} label="Wedding photo gallery" /></div>
     </div>
   </section>
 
@@ -76,7 +76,7 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
       <div class="center narrow">
         <span class="script-kicker">wedding films</span>
         <h2>Films you'll rewatch</h2>
-        <p class="lead">Cinematic, documentary or vintage Super 8. Choose anything from a 3 to 5 minute recap to a full feature film with your ceremony and speeches, all with clean, professional audio on your vows.</p>
+        <p class="lead">From a 3 to 5 minute recap to a full feature with your vows and speeches.</p>
       </div>
       <div class="films">
         <Video youtube="miNUol3YFX0" title="Recap film" />
@@ -88,17 +88,18 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
 
   <section class="section" id="pricing">
     <div class="wrap">
-      <div class="center"><span class="kicker">Investment</span><h2>Wedding collections</h2><p class="lead narrow">Choose a collection or build your own below for an instant estimate.</p></div>
+      <div class="center"><span class="kicker">Investment</span><h2>Wedding collections</h2></div>
       <h3 class="pk-h">Photography</h3>
       <PackageCards categories={["weddings-photo"]} cta="book" label="Check your date" />
       <h3 class="pk-h">Film</h3>
       <PackageCards categories={["weddings-video"]} cta="book" label="Check your date" />
+      <a class="text-link more-link" href="#builder">Or build your own for an instant estimate</a>
     </div>
   </section>
 
   <section class="section panel">
     <div class="wrap">
-      <div class="center" style="margin-bottom:40px"><span class="script-kicker">build your own</span><h2>Instant estimate</h2></div>
+      <div class="center" style="margin-bottom:32px"><span class="script-kicker">build your own</span><h2>Instant estimate</h2></div>
       <QuoteBuilder />
     </div>
   </section>
@@ -108,7 +109,7 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
   <section class="section">
     <div class="wrap">
       <div class="center"><span class="script-kicker">real weddings</span><h2>Featured stories</h2></div>
-      <div style="margin-top:56px"><FeaturedCards limit={3} /></div>
+      <div class="mt"><FeaturedCards limit={3} /></div>
     </div>
   </section>
 
@@ -122,15 +123,8 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
   </section>
 </Base>
 <style>
-  .incl { list-style: none; padding: 0; margin: 10px 0 32px; font-size: 18.5px; }
+  .incl { list-style: none; padding: 0; margin: 10px 0 28px; font-size: 18px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
   .incl li { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .films { display: grid; gap: 20px; margin-top: 48px; }
   @media (min-width: 860px) { .films { grid-template-columns: 2fr 1fr; } .films > :first-child { grid-row: span 2; aspect-ratio: auto; min-height: 100%; } }
-  .pk-h { text-align: center; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .3em; color: var(--mut); margin: 64px 0 28px; }
-  .faq { margin-top: 40px; }
-  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-  summary { cursor: pointer; font: 400 21px/1.4 var(--serif); list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-  summary::after { content: "+"; font-family: var(--sans); font-weight: 300; }
-  details[open] summary::after { content: "–"; }
-  details p { margin: 14px 0 0; color: var(--ink-soft); }
 </style>

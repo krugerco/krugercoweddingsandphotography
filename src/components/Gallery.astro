@@ -4,8 +4,8 @@ import { getImage } from "astro:assets";
 import type { Photo } from "../lib/photos";
 import Img from "./Img.astro";
 
-interface Props { photos: Photo[]; cols?: 2 | 3; placeholders?: number; label?: string }
-const { photos, cols = 3, placeholders = 0, label = "Gallery" } = Astro.props;
+interface Props { photos: Photo[]; cols?: 2 | 3; placeholders?: number; label?: string; /** show this many, with a button for the rest */ show?: number }
+const { photos, cols = 3, placeholders = 0, label = "Gallery", show } = Astro.props;
 const items = await Promise.all(photos.map(async (p) => {
   const big = await getImage({ src: p.src, width: Math.min(2400, p.src.width), format: "webp", quality: 88 });
   const w = Number(big.attributes.width) || p.src.width;
@@ -14,8 +14,8 @@ const items = await Promise.all(photos.map(async (p) => {
 const sizes = cols === 3 ? "(min-width: 1180px) 380px, (min-width: 700px) 33vw, 50vw" : "(min-width: 1180px) 580px, 50vw";
 ---
 <div class:list={["gal", `c${cols}`]} data-gallery aria-label={label}>
-  {items.map(({ p, href, w, h }) => (
-    <a class="gal-item reveal" href={href} data-pswp-width={w} data-pswp-height={h} target="_blank" rel="noopener">
+  {items.map(({ p, href, w, h }, i) => (
+    <a class:list={["gal-item reveal", show && i >= show && "is-extra"]} href={href} data-pswp-width={w} data-pswp-height={h} target="_blank" rel="noopener">
       <Img photo={p} sizes={sizes} />
     </a>
   ))}
@@ -23,12 +23,18 @@ const sizes = cols === 3 ? "(min-width: 1180px) 380px, (min-width: 700px) 33vw, 
     <div class="gal-item"><Img ratio={i % 3 === 1 ? "land" : "tall"} label="Photo coming soon" /></div>
   ))}
 </div>
+{show && items.length > show && (
+  <div class="gal-more"><button type="button" class="btn soft" data-gal-more>See all {items.length} photos</button></div>
+)}
 <style>
   .gal { columns: 2; column-gap: clamp(8px, 1.6vw, 22px); }
   @media (min-width: 700px) { .gal.c3 { columns: 3; } }
   .gal-item { display: block; break-inside: avoid; margin-bottom: clamp(8px, 1.6vw, 22px); cursor: zoom-in; overflow: hidden; }
   .gal-item :global(img) { transition: transform 1.1s var(--ease); }
   .gal-item:hover :global(img) { transform: scale(1.025); }
+  .gal-item.is-extra { display: none; }
+  .gal.show-all .gal-item.is-extra { display: block; }
+  .gal-more { text-align: center; margin-top: 20px; }
 </style>
 <script>
   import PhotoSwipeLightbox from "photoswipe/lightbox";
@@ -37,4 +43,10 @@ const sizes = cols === 3 ? "(min-width: 1180px) 380px, (min-width: 700px) 33vw, 
     const lb = new PhotoSwipeLightbox({ gallery: el, children: "a", pswpModule: () => import("photoswipe"), bgOpacity: 0.96, showHideAnimationType: "fade" });
     lb.init();
   });
+  document.querySelectorAll<HTMLButtonElement>("[data-gal-more]").forEach((b) => b.addEventListener("click", () => {
+    const g = b.parentElement?.previousElementSibling as HTMLElement | null;
+    g?.classList.add("show-all");
+    g?.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    b.parentElement?.remove();
+  }));
 </script>
