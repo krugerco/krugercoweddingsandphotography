@@ -153,4 +153,5 @@ em, .italic { font-style: italic; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 12px 0 0; color: var(--ink-soft); }
 .mt { margin-top: clamp(32px, 5vw, 56px); }
-.more-link { display: block; text-align: center; margin-top: 32px; }
+.more-link { display: table; margin: 32px auto 0; }
+[id] { scroll-margin-top: 84px; }
