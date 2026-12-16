@@ -4,7 +4,7 @@ import Hero from "../components/Hero.astro";
 import Img from "../components/Img.astro";
 import Gallery from "../components/Gallery.astro";
 import PackageCards from "../components/PackageCards.astro";
-import { group, photo } from "../lib/photos";
+import { group, photo, ogImage } from "../lib/photos";
 
 const couples = [
   ...group("engagements", {
@@ -24,15 +24,22 @@ const couples = [
   }),
   ...group("couples"),
 ];
+const og = await ogImage(photo("engagements", 1));
 ---
 <Base
+  image={og}
   title="Engagement, Couples & Headshot Photographer in North Iowa"
   description="Engagement sessions, surprise proposals, couples portraits and professional headshots in Mason City, Clear Lake, Cedar Falls and across North Iowa. Natural, guided and fun."
   breadcrumbs={[{ name: "Portraits & Headshots", href: "/portraits" }]}
   overlay
 >
   <Hero title="Portraits<br>&amp; headshots" script="couples · proposals · you" height="tall"
-    photos={[photo("engagements", 2, "Engaged couple kissing on a wooden footbridge in fall"), photo("engagements", 3, "Couple portrait in bright fall color"), photo("engagements", 1, "Engaged couple by a North Iowa pond at sunset")]} />
+    photos={[
+      photo("engagements", 1, "Engaged couple by a North Iowa pond at sunset"),
+      photo("couples", 4, "Couple wrapped up together in fall color"),
+      photo("proposal", 7, "Newly engaged couple hugging in a spring park"),
+      photo("engagements", 2, "Engaged couple kissing on a wooden footbridge in fall"),
+    ]} />
 
   <nav class="jump wrap" aria-label="Portrait types">
     <a href="#couples">Engagements</a><a href="#proposals">Proposals</a><a href="#headshots">Headshots</a><a href="/seniors-families">Seniors &amp; families</a>

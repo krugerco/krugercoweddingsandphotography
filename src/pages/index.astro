@@ -6,16 +6,18 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Img from "../components/Img.astro";
 import Video from "../components/Video.astro";
+import Chapters from "../components/Chapters.astro";
 import Gallery from "../components/Gallery.astro";
 import PackageCards from "../components/PackageCards.astro";
 import FeaturedCards from "../components/FeaturedCards.astro";
 import Testimonials from "../components/Testimonials.astro";
-import { group, photo } from "../lib/photos";
+import { group, photo, ogImage } from "../lib/photos";
 import { packagesIn } from "../lib/pricing";
 import { BUSINESS } from "../lib/site";
+import { FILMS, videoSchema } from "../lib/films";
 
 // Drop a short, silent, looping clip in /public/media/ (or Cloudflare R2/Stream) and set it here
-// to swap the photo triptych for a background film, e.g. { mp4: "/media/hero.mp4", webm: "/media/hero.webm" }.
+// to swap the photo slideshow for a background film, e.g. { mp4: "/media/hero.mp4", webm: "/media/hero.webm" }.
 const HERO_VIDEO: { mp4?: string; webm?: string } | undefined = undefined;
 
 const photoPk = await packagesIn("weddings-photo");
@@ -40,17 +42,24 @@ const engagements = group("engagements", {
   2: "Engaged couple touching foreheads in a sunlit room",
   3: "Engaged couple walking hand in hand through a historic building",
 }));
+const og = await ogImage(photo("wedding", 18));
 ---
 <Base
+  image={og}
   title="Iowa Wedding Photographer & Videographer | Kruger Co. Weddings"
   description={`Iowa wedding photographer and videographer based in Mason City. Documentary photos and films for couples across North Iowa, Clear Lake and Cedar Falls. Collections from ${from}. Check your date in a minute.`}
-  schema={[faqSchema]}
+  schema={[faqSchema, videoSchema(FILMS.firstLook)]}
   overlay
 >
   <Hero
     title="Your wedding,<br>as it felt"
     script="Iowa wedding photo & film"
-    photos={[photo("wedding", 2, "Black and white embrace between bride and groom"), photo("ceremony", 1, "Bride and groom kneeling at the altar of a historic Iowa church"), photo("wedding", 11, "Bride and groom kissing downtown")]}
+    photos={[
+      { ...photo("wedding", 18, "Bride and groom kissing downtown as her veil sweeps the street"), pos: "38% 50%" },
+      photo("wedding", 9, "Bride and groom cheering under a garden gazebo after their ceremony"),
+      { ...photo("wedding", 8, "Bride and groom smiling in a garden, the bride holding calla lilies"), pos: "50% 35%" },
+      photo("wedding", 5, "Bride and groom holding hands, showing their wedding rings"),
+    ]}
     video={HERO_VIDEO}
   >
     <div class="hero-cta">
@@ -76,14 +85,16 @@ const engagements = group("engagements", {
 
   <section class="section tight">
     <div class="wrap">
-      <div class="pair">
-        <Img photo={photo("wedding", 4, "Bride embracing her father on the wedding day")} ratio="land" class="reveal" />
-        <Img photo={photo("ceremony", 1, "Bride and groom kneeling at the altar during a church wedding in Iowa")} ratio="tall" class="reveal" />
+      <div class="center narrow chap-head">
+        <span class="script-kicker">your day, in chapters</span>
+        <h2>Told the way it happened</h2>
       </div>
-      <div class="pair flip mt">
-        <Img photo={photo("wedding", 12, "Black and white portrait of a bride's cathedral veil in the city")} ratio="tall" class="reveal" />
-        <Img photo={photo("wedding", 16, "Bride laughing during the vows")} ratio="land" class="reveal" />
-      </div>
+      <Chapters items={[
+        { photo: photo("wedding", 1, "Groom turning to see his bride for the first time in a garden"), title: "The first look", note: "The moment you've both been waiting for." },
+        { photo: photo("wedding", 20, "Bride and groom holding hands during their vows"), title: "The vows", note: "Every word, every shaky breath." },
+        { photo: photo("wedding", 12, "Black and white portrait of a bride's cathedral veil in the city"), title: "Just you two", note: "Quiet portraits that never feel stiff." },
+        { photo: photo("wedding", 4, "Bride embracing her father on the wedding day"), title: "Your people", note: "The hugs you'll want to remember." },
+      ]} />
       <div class="center mt"><a class="btn soft" href="/weddings">See the wedding gallery</a></div>
     </div>
   </section>
@@ -112,7 +123,7 @@ const engagements = group("engagements", {
         <h2>Relive it in motion</h2>
       </div>
       <div class="film-frame reveal">
-        <Video youtube="miNUol3YFX0" title="Iowa wedding recap film" />
+        <Video youtube={FILMS.firstLook.id} title="First look film" />
       </div>
       <div class="center"><a class="text-link" href="/weddings#films">More wedding films</a></div>
     </div>
@@ -186,6 +197,7 @@ const engagements = group("engagements", {
   .step-n { flex: none; width: 26px; height: 26px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-content: center; font: 400 15px/1 var(--serif); }
   .h-seo { font-weight: 400; margin: 0 0 18px; }
   .big-quote { font: italic 300 clamp(24px, 3.2vw, 38px)/1.35 var(--serif); margin: 0; }
+  .chap-head { margin-bottom: clamp(36px, 6vw, 72px); }
   .film-frame { max-width: 1040px; margin: 36px auto; }
   .pk-tabs { justify-content: center; margin-bottom: 24px; }
   .pk-tabs button { flex: none; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .18em; padding: 13px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }

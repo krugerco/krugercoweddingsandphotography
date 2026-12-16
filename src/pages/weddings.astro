@@ -8,8 +8,9 @@ import PackageCards from "../components/PackageCards.astro";
 import FeaturedCards from "../components/FeaturedCards.astro";
 import Testimonials from "../components/Testimonials.astro";
 import QuoteBuilder from "../components/QuoteBuilder.astro";
-import { group, photo } from "../lib/photos";
+import { group, photo, ogImage } from "../lib/photos";
 import { BUSINESS } from "../lib/site";
+import { FILMS, filmThumb, videoSchema } from "../lib/films";
 
 const faq = [
   { q: "How far ahead should we book?", a: "Most North Iowa couples book 9 to 18 months out. Peak Saturdays from June to October go first. Check your date in our booking portal; it only takes a minute." },
@@ -20,16 +21,23 @@ const faq = [
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in Iowa"), ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
+const og = await ogImage(photo("wedding", 16));
 ---
 <Base
+  image={og}
   title="Iowa Wedding Photography & Videography"
   description="Documentary wedding photography and cinematic wedding films in North Iowa. Photo, film or both, with instant package pricing. Based in Mason City, serving all of Iowa."
-  schema={[faqSchema]}
+  schema={[faqSchema, ...Object.values(FILMS).map(videoSchema)]}
   breadcrumbs={[{ name: "Weddings", href: "/weddings" }]}
   overlay
 >
   <Hero title="Wedding<br>photography<br>&amp; film" script="intentional & unscripted" height="tall"
-    photos={[photo("wedding", 6, "Black and white kiss on the wedding day"), photo("ceremony", 1, "Bride and groom kneeling at the altar of a historic Iowa church"), photo("wedding", 17, "Couple smiling together after the ceremony")]}>
+    photos={[
+      photo("wedding", 16, "Bride laughing with her groom during the vows"),
+      photo("wedding", 1, "Groom turning to see his bride for the first time in a garden"),
+      { ...photo("wedding", 14, "Bride and groom holding each other close in black and white"), pos: "50% 40%" },
+      photo("wedding", 3, "Bride hugging a guest after the ceremony"),
+    ]}>
     <div class="btn-row" style="justify-content:flex-start;margin-top:28px">
       <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>
       <a class="btn light" href="#pricing">See pricing</a>
@@ -79,9 +87,9 @@ const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in I
         <p class="lead">From a 3 to 5 minute recap to a full feature with your vows and speeches.</p>
       </div>
       <div class="films">
-        <Video youtube="miNUol3YFX0" title="Recap film" />
-        <Video youtube="gYgUx5eSD5Q" title="Ceremony film" />
-        <Video youtube="_pn-J9UGXNo" title="First look film" />
+        <Video youtube={FILMS.firstLook.id} title="First look film" />
+        <Video youtube={FILMS.recap.id} title="Recap film" />
+        <Video youtube={FILMS.ceremony.id} title="Ceremony film" posterUrl={filmThumb(FILMS.ceremony)} />
       </div>
     </div>
   </section>

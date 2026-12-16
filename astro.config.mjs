@@ -8,6 +8,12 @@ export default defineConfig({
   site: SITE,
   trailingSlash: "never",
   build: { format: "file" },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/404(\.html)?$/.test(page),
+      // lastmod tells Google and AI crawlers when a page last changed (each deploy rebuilds every page).
+      serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }),
+    }),
+  ],
   image: { responsiveStyles: false },
 });

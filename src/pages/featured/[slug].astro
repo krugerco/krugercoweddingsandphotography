@@ -17,7 +17,9 @@ const { Content } = await render(entry);
 const photos = group(d.group);
 const cover = photos[d.cover - 1];
 const og = cover ? (await getImage({ src: cover.src, width: 1200, format: "jpg", quality: 80 })).src : undefined;
-const heroPhotos = [cover, ...photos.filter((p) => p !== cover && p.src.height > p.src.width).slice(0, 2)];
+// Header slideshow: the cover, then the best wide photos from the same story (wide photos fill a header best).
+const wide = photos.filter((p) => p !== cover && p.src.width > p.src.height);
+const heroPhotos = [cover, ...(wide.length >= 2 ? wide : photos.filter((p) => p !== cover)).slice(0, 3)];
 const dateStr = d.date.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const article = {
   "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.description,

@@ -11,8 +11,10 @@ interface Props {
   /** header floats transparently over a full-bleed hero */
   overlay?: boolean;
   breadcrumbs?: { name: string; href: string }[];
+  /** keep this page out of search (404, thank-you pages) */
+  noindex?: boolean;
 }
-const { title, description, image = "/og.jpg", schema = [], overlay = false, breadcrumbs } = Astro.props;
+const { title, description, image = "/og.jpg", schema = [], overlay = false, breadcrumbs, noindex = false } = Astro.props;
 // build.format "file" makes pathnames end in .html; the Worker serves them without it.
 const cleanPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/$/, "") || "/";
 const canonical = new URL(cleanPath, Astro.site);
@@ -40,7 +42,14 @@ const year = new Date().getFullYear();
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL(image, Astro.site)} />
+  <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={new URL(image, Astro.site)} />
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  <link rel="alternate" type="text/plain" title="Summary for AI tools" href="/llms.txt" />
   <meta name="geo.region" content="US-IA" />
   <meta name="geo.placename" content="Mason City, Iowa" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

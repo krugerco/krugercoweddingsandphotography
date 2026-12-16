@@ -1,43 +1,52 @@
 ---
-// Full-bleed, photo-first hero. Three looks:
-//  - triptych: three photos side by side (collapses to one on phones)
+// Full-bleed, photo-first hero.
+//  - slides (2+ photos): slow crossfade between photos with a gentle push-in, bars to pick a photo
+//    and a pause button. Holds still for reduced motion, and waits while the tab is hidden or the
+//    hero is scrolled away.
 //  - single: one big photo
 //  - video: muted looping background film (falls back to the first photo as poster / for reduced-motion)
+// A layered scrim (soft overall tint + a darker pool behind the words) keeps the title readable on any photo.
 import { Picture, getImage } from "astro:assets";
 import type { Photo } from "../lib/photos";
 import Placeholder from "./Placeholder.astro";
 
+type Slide = Photo & { pos?: string };
 interface Props {
   title: string;
   script?: string;
-  photos: (Photo | undefined)[];
+  photos: (Slide | undefined)[];
   video?: { mp4?: string; webm?: string };
   height?: "full" | "tall" | "mid";
   align?: "left" | "center";
+  /** seconds each photo stays up */
+  every?: number;
 }
-const { title, script, photos, video, height = "full", align = "left" } = Astro.props;
-const first = photos.find(Boolean);
+const { title, script, photos, video, height = "full", align = "left", every = 6 } = Astro.props;
+const list = photos.filter(Boolean) as Slide[];
+const first = list[0];
 const poster = first ? (await getImage({ src: first.src, width: 1920, format: "webp", quality: 80 })).src : undefined;
-const mode = video && (video.mp4 || video.webm) ? "video" : photos.length >= 3 ? "triptych" : "single";
-const shown = mode === "triptych" ? photos.slice(0, 3) : photos.slice(0, 1);
+const mode = video && (video.mp4 || video.webm) ? "video" : list.length >= 2 ? "slides" : "single";
+const shown = mode === "slides" ? list.slice(0, 6) : list.slice(0, 1);
 ---
-<section class:list={["hero", `h-${height}`, `m-${mode}`, `a-${align}`]}>
+<section class:list={["hero", `h-${height}`, `m-${mode}`, `a-${align}`]} data-hero data-every={every} style={`--every:${every}s`}>
   <div class="hero-media">
     {mode === "video" ? (
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster={poster} aria-hidden="true">
         {video!.webm && <source src={video!.webm} type="video/webm" />}
         {video!.mp4 && <source src={video!.mp4} type="video/mp4" />}
       </video>
-    ) : (
+    ) : shown.length ? (
       shown.map((p, i) => (
-        <div class="hero-cell">
-          {p ? (
-            <Picture src={p.src} alt={p.alt} formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920].filter((w) => w <= p.src.width)}
-              sizes={mode === "triptych" ? "(min-width: 760px) 34vw, 100vw" : "100vw"} quality={82}
-              loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} />
-          ) : <Placeholder label="Hero photo coming soon" />}
+        <div class:list={["hero-slide", i === 0 && "is-on"]} aria-hidden={i === 0 ? undefined : "true"}>
+          <Picture src={p.src} alt={p.alt} formats={["avif"]} fallbackFormat="webp"
+            widths={[640, 960, 1280, 1600, 1920].filter((w) => w <= p.src.width)}
+            sizes="100vw" quality={80}
+            loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} decoding="async"
+            style={p.pos ? `object-position:${p.pos}` : undefined} />
         </div>
       ))
+    ) : (
+      <div class="hero-slide is-on"><Placeholder label="Hero photo coming soon" /></div>
     )}
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
@@ -46,36 +55,115 @@ const shown = mode === "triptych" ? photos.slice(0, 3) : photos.slice(0, 1);
     {script && <p class="hero-script">{script}</p>}
     <slot />
   </div>
+  {mode === "slides" && (
+    <div class="hero-ctrl wrap">
+      <div class="hero-dots">
+        {shown.map((_, i) => (
+          <button type="button" class:list={["hero-dot", i === 0 && "is-on"]} data-go={i} aria-label={`Show photo ${i + 1} of ${shown.length}`} aria-current={i === 0 ? "true" : undefined}><span></span></button>
+        ))}
+      </div>
+      <button type="button" class="hero-pause" data-pause aria-label="Pause slideshow" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+  )}
 </section>
 <style>
-  .hero { position: relative; color: #fff; overflow: hidden; background: #d9d4c9; isolation: isolate; }
+  .hero { position: relative; color: #fff; overflow: hidden; background: #2b2925; isolation: isolate; }
   .h-full { min-height: min(100svh, 980px); }
-  .h-tall { min-height: min(82svh, 820px); }
+  .h-tall { min-height: min(86svh, 860px); }
   .h-mid { min-height: min(62svh, 620px); }
-  .hero-media { position: absolute; inset: 0; display: grid; z-index: -2; }
-  .m-triptych .hero-media { grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .m-triptych .hero-media { grid-template-columns: 1fr 1fr 1fr; gap: 6px; } }
-  .m-triptych .hero-cell:not(:first-child) { display: none; }
-  @media (min-width: 760px) { .m-triptych .hero-cell:not(:first-child) { display: block; } }
-  .hero-cell { position: relative; overflow: hidden; }
-  .hero-cell :global(img), .hero-video { width: 100%; height: 100%; object-fit: cover; }
-  .hero-cell :global(img) { animation: drift 18s ease-out both; }
-  @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
-  .hero-shade { position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.42) 100%); }
+  .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+  .hero-slide.is-on { opacity: 1; }
+  .hero-slide :global(img), .hero-video { width: 100%; height: 100%; object-fit: cover; }
+  .hero-slide :global(img) { transform: scale(1.08); transition: transform 0s linear 1.8s; }
+  .hero-slide.is-on :global(img) { transform: scale(1); transition: transform calc(var(--every) + 2s) cubic-bezier(.2,.6,.3,1); }
+
+  /* Scrim: a soft tint over the whole photo, plus a darker pool where the words sit. */
+  .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 0% 100%, rgba(12,10,8,.72) 0%, rgba(12,10,8,.38) 40%, rgba(12,10,8,0) 72%),
+      linear-gradient(180deg, rgba(12,10,8,.3) 0%, rgba(12,10,8,0) 22%, rgba(12,10,8,.05) 55%, rgba(12,10,8,.5) 100%); }
+  .a-center .hero-shade { background:
+      radial-gradient(70% 60% at 50% 55%, rgba(12,10,8,.55) 0%, rgba(12,10,8,.25) 55%, rgba(12,10,8,0) 85%),
+      linear-gradient(180deg, rgba(12,10,8,.3) 0%, rgba(12,10,8,.12) 40%, rgba(12,10,8,.4) 100%); }
+  @media (max-width: 759px) {
+    .hero-shade, .a-center .hero-shade { background: linear-gradient(180deg, rgba(12,10,8,.38) 0%, rgba(12,10,8,.06) 26%, rgba(12,10,8,.3) 52%, rgba(12,10,8,.84) 100%); }
+  }
+
   .hero-copy { position: relative; min-height: inherit; display: flex; flex-direction: column; justify-content: flex-end;
-    padding-top: 140px; padding-bottom: clamp(48px, 8vw, 96px); }
+    padding-top: 140px; padding-bottom: clamp(84px, 10vw, 128px); }
   .a-center .hero-copy { align-items: center; text-align: center; justify-content: center; }
   .hero-title { color: #fff; font-size: clamp(38px, 7vw, 96px); letter-spacing: .14em; line-height: 1.05; margin: 0;
-    text-shadow: 0 2px 30px rgba(0,0,0,.2); animation: rise 1.4s var(--ease) both .2s; }
+    text-shadow: 0 1px 2px rgba(0,0,0,.35), 0 4px 40px rgba(0,0,0,.45); animation: rise 1.4s var(--ease) both .2s; }
   .hero-script { font: 400 clamp(36px, 4.6vw, 64px)/1.1 var(--script); margin: 6px 0 0; color: #fff;
-    animation: rise 1.4s var(--ease) both .5s; }
-  @media (min-width: 900px) { .a-left .hero-script { align-self: flex-end; margin-top: -0.6em; } }
+    text-shadow: 0 2px 24px rgba(0,0,0,.5); animation: rise 1.4s var(--ease) both .5s; }
+  .hero-copy :global(.btn) { box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  @media (min-width: 900px) { .a-left .hero-script { margin-left: 1.6em; } }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .hero-cell :global(img), .hero-title, .hero-script { animation: none; } }
+
+  .hero-ctrl { position: absolute; left: 0; right: 0; bottom: clamp(22px, 3.4vw, 40px); display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+  .a-center .hero-ctrl { justify-content: center; }
+  .hero-dots { display: flex; gap: 8px; }
+  .hero-dot { all: unset; cursor: pointer; width: 34px; height: 24px; display: grid; align-items: center; }
+  .hero-dot span { display: block; height: 2px; background: rgba(255,255,255,.4); position: relative; overflow: hidden; }
+  .hero-dot span::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .hero-dot.is-on span::after { animation: fill var(--every) linear forwards; }
+  .hero.is-paused .hero-dot.is-on span::after { animation: none; transform: scaleX(1); }
+  .hero-dot:focus-visible, .hero-pause:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @keyframes fill { to { transform: scaleX(1); } }
+  .hero-pause { all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55);
+    display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.15); }
+  .hero-pause .i-play, .hero.is-paused .hero-pause .i-pause { display: none; }
+  .hero.is-paused .hero-pause .i-play { display: block; }
+  @media (max-width: 759px) { .hero-ctrl { justify-content: center; bottom: 16px; } .hero-dot { width: 26px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide, .hero-slide :global(img), .hero-slide.is-on :global(img) { transition: none; transform: none; }
+    .hero-title, .hero-script { animation: none; }
+    .hero-dot.is-on span::after { animation: none; transform: scaleX(1); }
+  }
 </style>
 <script>
-  // Respect reduced motion: stop the background film and show its poster.
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-    document.querySelectorAll<HTMLVideoElement>(".hero-video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Background film: stop it for reduced motion and show its poster.
+  if (reduce) document.querySelectorAll<HTMLVideoElement>(".hero-video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+
+  document.querySelectorAll<HTMLElement>("[data-hero].m-slides").forEach((hero) => {
+    const slides = [...hero.querySelectorAll<HTMLElement>(".hero-slide")];
+    const dots = [...hero.querySelectorAll<HTMLButtonElement>(".hero-dot")];
+    const pauseBtn = hero.querySelector<HTMLButtonElement>("[data-pause]")!;
+    const ms = (Number(hero.dataset.every) || 6) * 1000;
+    let i = 0, timer = 0, paused = reduce, visible = true;
+
+    const warm = (n: number) => slides[n % slides.length]?.querySelector("img")?.setAttribute("loading", "eager");
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => k === i ? s.removeAttribute("aria-hidden") : s.setAttribute("aria-hidden", "true"));
+      slides.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      dots.forEach((d, k) => {
+        d.classList.remove("is-on");
+        if (k === i) { void d.offsetWidth; d.classList.add("is-on"); d.setAttribute("aria-current", "true"); }
+        else d.removeAttribute("aria-current");
+      });
+      warm(i + 1); // load the next photo early so the crossfade never shows a blank
+    };
+    const stop = () => { clearTimeout(timer); timer = 0; };
+    const run = () => { stop(); if (!paused && visible && !document.hidden) timer = window.setTimeout(() => { show(i + 1); run(); }, ms); };
+    const setPaused = (p: boolean) => {
+      paused = p; hero.classList.toggle("is-paused", p);
+      pauseBtn.setAttribute("aria-pressed", String(p));
+      pauseBtn.setAttribute("aria-label", p ? "Play slideshow" : "Pause slideshow");
+      run();
+    };
+
+    dots.forEach((d) => d.addEventListener("click", () => { warm(Number(d.dataset.go)); show(Number(d.dataset.go)); run(); }));
+    pauseBtn.addEventListener("click", () => setPaused(!paused));
+    document.addEventListener("visibilitychange", run);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(hero);
+    addEventListener("load", () => warm(1), { once: true });
+    setPaused(paused);
+  });
 </script>

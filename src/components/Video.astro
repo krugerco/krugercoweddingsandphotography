@@ -7,15 +7,21 @@ import { getImage } from "astro:assets";
 import type { Photo } from "../lib/photos";
 import Placeholder from "./Placeholder.astro";
 
-interface Props { youtube?: string; src?: string; poster?: Photo; title: string; ratio?: "wide" | "tall" | "square" }
-const { youtube, src, poster, title, ratio = "wide" } = Astro.props;
+interface Props {
+  youtube?: string; src?: string; title: string; ratio?: "wide" | "tall" | "square";
+  /** a site photo as the cover */
+  poster?: Photo;
+  /** a full image address as the cover (e.g. another full-HD frame of the same film) */
+  posterUrl?: string;
+}
+const { youtube, src, poster, posterUrl: given, title, ratio = "wide" } = Astro.props;
 const posterUrl = poster ? (await getImage({ src: poster.src, width: 1600, format: "webp", quality: 80 })).src
-  : youtube ? `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg` : undefined;
+  : given ?? (youtube ? `https://i.ytimg.com/vi/${youtube}/maxresdefault.jpg` : undefined);
 ---
 <figure class:list={["vid media", `ratio-${ratio}`]}>
   {youtube ? (
     <button type="button" class="vid-btn" data-yt={youtube} aria-label={`Play film: ${title}`}>
-      <img src={posterUrl} alt="" loading="lazy" decoding="async" />
+      <img src={posterUrl} alt="" width="1280" height="720" loading="lazy" decoding="async" />
       <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
       <span class="vid-title">{title}</span>
     </button>

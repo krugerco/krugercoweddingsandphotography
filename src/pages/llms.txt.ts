@@ -4,6 +4,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { packagesIn } from "../lib/pricing";
 import { BUSINESS } from "../lib/site";
+import { FILMS } from "../lib/films";
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.toString().replace(/\/$/, "");
@@ -39,6 +40,16 @@ ${await list("seniors-hs", "seniors-college")}
 ## Family sessions
 ${await list("families")}
 
+## Wedding films
+${Object.values(FILMS).map((f) => `- [${f.name}](https://www.youtube.com/watch?v=${f.id}): ${f.description}`).join("\n")}
+
+## Common questions
+- How much is a wedding photographer in Iowa with Kruger Co.? Photo collections and film collections each start at the lowest price listed above; booking photo and film together saves 10%.
+- Do you travel? Yes, anywhere in Iowa with no travel fee. Outside Iowa with a travel fee.
+- How far ahead should couples book? Most book 9 to 18 months ahead; June to October Saturdays go first.
+- When are photos delivered? Sneak peeks within 48 hours, then a full online gallery with a print release.
+- Is an engagement session included? With the Full Day photo collection; it can be added to any package.
+
 ## Pages
 - [Home](${base}/): Iowa wedding photo and film, pricing and booking
 - [Weddings](${base}/weddings): the wedding experience, gallery, films and FAQ
@@ -46,6 +57,8 @@ ${await list("families")}
 - [Real weddings](${base}/featured): featured weddings and sessions
 - [Portraits & headshots](${base}/portraits): engagements, proposals, headshots
 - [Seniors & families](${base}/seniors-families): senior pictures and family sessions
+- [About Lane](${base}/about): who you'll work with
+- [Kind words](${base}/kind-words): reviews from couples and families
 - [Contact](${base}/contact): inquiry form
 
 ## Areas served

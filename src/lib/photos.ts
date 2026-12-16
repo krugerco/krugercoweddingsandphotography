@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
 
 // Every photo under src/assets/photos/<group>/ — Astro optimizes them at build time.
 const all = import.meta.glob<{ default: ImageMetadata }>("../assets/photos/**/*.{jpg,jpeg,webp,png}", { eager: true });
@@ -28,4 +29,9 @@ export function photo(name: string, n: number, alt?: string): Photo {
   const p = group(name)[n - 1];
   if (!p) throw new Error(`No photo ${name} #${n}`);
   return alt ? { ...p, alt } : p;
+}
+
+/** A 1200px JPEG for link previews (Facebook, iMessage, Google, AI tools). */
+export async function ogImage(p: Photo): Promise<string> {
+  return (await getImage({ src: p.src, width: Math.min(1200, p.src.width), format: "jpg", quality: 80 })).src;
 }

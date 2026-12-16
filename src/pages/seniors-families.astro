@@ -4,7 +4,7 @@ import Hero from "../components/Hero.astro";
 import Img from "../components/Img.astro";
 import Gallery from "../components/Gallery.astro";
 import PackageCards from "../components/PackageCards.astro";
-import { group, photo } from "../lib/photos";
+import { group, photo, ogImage } from "../lib/photos";
 import { packagesIn } from "../lib/pricing";
 
 const hs = await packagesIn("seniors-hs");
@@ -19,8 +19,10 @@ const faq = [
   { q: "Where do family sessions happen?", a: "Anywhere that feels like you: a park, your farm, your backyard or a favorite spot in town. We photograph families across Mason City, Clear Lake and North Iowa." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+const og = await ogImage(photo("family", 1));
 ---
 <Base
+  image={og}
   title="Senior Pictures & Family Photographer in North Iowa"
   description={`Senior pictures from ${seniorFrom} and family sessions from ${famFrom} in Mason City, Clear Lake, Cedar Falls and across North Iowa. Relaxed, guided sessions with Kruger Co.`}
   schema={[faqSchema]}
@@ -28,7 +30,12 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
   overlay
 >
   <Hero title="Seniors<br>&amp; families" script="for the ones you love" height="tall"
-    photos={[photo("seniors", 13, "Senior girl in graduation stole"), photo("family", 1, "Family of three outdoors in North Iowa"), photo("seniors", 3, "Senior portrait in a historic hallway")]} />
+    photos={[
+      photo("seniors", 8, "Senior portrait downtown in North Iowa"),
+      photo("family", 1, "Family photo outdoors in North Iowa"),
+      { ...photo("seniors", 13, "College grads in their graduation stoles"), pos: "50% 30%" },
+      photo("family", 2, "Family photo session in Mason City"),
+    ]} />
 
   <nav class="jump wrap" aria-label="Session types">
     <a href="#seniors">Seniors &amp; grads</a><a href="#families">Families</a>
@@ -58,9 +65,9 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
           <p class="lead">Kids, grandparents and dogs welcome, at a park, your farm or a favorite spot.</p>
           <a class="btn solid" href="/contact?type=Family">Plan a family session</a>
         </div>
-        <div class="pair">
-          <Img photo={photo("family", 1, "Family of three outdoors in North Iowa")} ratio="land" class="reveal" />
-          <Img photo={photo("family", 2, "Family photo session in Mason City")} ratio="land" class="reveal" />
+        <div class="duo reveal">
+          <Img photo={photo("family", 2, "Family photo session in Mason City")} ratio="land" />
+          <Img photo={photo("family", 1, "Family photo outdoors in North Iowa")} ratio="land" sizes="(min-width: 860px) 300px, 55vw" />
         </div>
       </div>
       <div class="mt"><PackageCards categories={["families"]} inquireHref="/contact?type=Family" /></div>
