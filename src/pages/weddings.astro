@@ -134,5 +134,5 @@ const og = await ogImage(photo("wedding", 16));
   .incl { list-style: none; padding: 0; margin: 10px 0 28px; font-size: 18px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
   .incl li { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .films { display: grid; gap: 20px; margin-top: 48px; }
-  @media (min-width: 760px) { .films { grid-template-columns: 1fr 1fr; } .films > :first-child { grid-column: 1 / -1; } }
+  @media (min-width: 760px) { .films { grid-template-columns: 1fr 1fr; } .films > :global(:first-child) { grid-column: 1 / -1; } }
 </style>
