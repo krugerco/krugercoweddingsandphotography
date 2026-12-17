@@ -7,11 +7,12 @@ const featured = defineCollection({
   schema: z.object({
     title: z.string(),
     couple: z.string().optional(),          // e.g. "Emily + John" — fill in when the couple is happy to be named
-    kind: z.enum(["Wedding", "Engagement", "Proposal", "Elopement"]),
+    kind: z.enum(["Wedding", "Engagement", "Proposal", "Elopement", "Couples"]),
     location: z.string(),                   // town / venue line shown on the card
     date: z.coerce.date(),
     group: z.string(),                      // photo folder name
     cover: z.number().default(1),           // which photo (1-based) is the cover
+    only: z.array(z.number()).optional(),   // photo numbers in the group that belong to this story (default: all)
     description: z.string(),
     film: z.string().optional(),            // YouTube id of the wedding film
     vendors: z.array(z.object({ role: z.string(), name: z.string() })).default([]),

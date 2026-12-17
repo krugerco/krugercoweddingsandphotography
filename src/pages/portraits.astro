@@ -8,11 +8,11 @@ import { group, photo, ogImage } from "../lib/photos";
 
 const couples = [
   ...group("engagements", {
-    1: "Engaged couple sitting by a North Iowa pond at sunset",
-    2: "Engaged couple kissing on a wooden footbridge in fall",
+    1: "Couple sitting by a North Iowa pond at sunset",
+    2: "Couple kissing on a wooden footbridge in fall",
     3: "Couple portrait in bright fall color",
-    4: "Engaged couple laughing by a lake at dusk",
-    5: "Engaged couple with their puppy in tall prairie grass",
+    4: "Couple laughing by a lake at dusk",
+    5: "Couple with their puppy in tall prairie grass",
     6: "Couple embracing at sunset by the water",
     7: "Couple standing together on the rocks in fall",
     8: "Couple holding their puppy at sunset",
@@ -35,28 +35,28 @@ const og = await ogImage(photo("engagements", 1));
 >
   <Hero title="Portraits<br>&amp; headshots" script="couples · proposals · you" height="tall"
     photos={[
-      photo("engagements", 1, "Engaged couple by a North Iowa pond at sunset"),
+      photo("engagements", 1, "Couple by a North Iowa pond at sunset"),
       photo("couples", 4, "Couple wrapped up together in fall color"),
       photo("proposal", 7, "Newly engaged couple hugging in a spring park"),
-      photo("engagements", 2, "Engaged couple kissing on a wooden footbridge in fall"),
+      photo("engagements", 2, "Couple kissing on a wooden footbridge in fall"),
     ]} />
 
   <nav class="jump wrap" aria-label="Portrait types">
-    <a href="#couples">Engagements</a><a href="#proposals">Proposals</a><a href="#headshots">Headshots</a><a href="/seniors-families">Seniors &amp; families</a>
+    <a href="#couples">Couples</a><a href="#proposals">Proposals</a><a href="#headshots">Headshots</a><a href="/seniors-families">Seniors &amp; families</a>
   </nav>
 
   <section class="section" id="couples">
     <div class="wrap">
       <div class="split">
         <div class="reveal">
-          <span class="script-kicker">engagements</span>
+          <span class="script-kicker">couples &amp; engagements</span>
           <h2>Couples sessions</h2>
           <p class="lead">A relaxed session somewhere you love. Natural moments, never stiff poses.</p>
           <a class="btn solid" href="#couples-pricing">See session pricing</a>
         </div>
-        <Img photo={photo("engagements", 4, "Engaged couple laughing by a lake at dusk")} ratio="land" class="reveal" />
+        <Img photo={photo("engagements", 4, "Couple laughing by a lake at dusk")} ratio="land" class="reveal" />
       </div>
-      <div class="mt"><Gallery photos={couples} label="Engagement gallery" show={6} /></div>
+      <div class="mt"><Gallery photos={couples} label="Couples and engagement gallery" show={6} /></div>
       <div id="couples-pricing" class="mt"><PackageCards categories={["weddings-couples"]} cta="book" /></div>
     </div>
   </section>

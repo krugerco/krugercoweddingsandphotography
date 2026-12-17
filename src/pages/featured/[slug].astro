@@ -14,8 +14,9 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const photos = group(d.group);
-const cover = photos[d.cover - 1];
+const all = group(d.group);
+const cover = all[d.cover - 1];
+const photos = d.only ? d.only.map((n) => all[n - 1]).filter(Boolean) : all;
 const og = cover ? (await getImage({ src: cover.src, width: 1200, format: "jpg", quality: 80 })).src : undefined;
 // Header slideshow: the cover, then the best wide photos from the same story (wide photos fill a header best).
 const wide = photos.filter((p) => p !== cover && p.src.width > p.src.height);

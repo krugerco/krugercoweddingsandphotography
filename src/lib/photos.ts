@@ -9,10 +9,10 @@ export type Photo = { src: ImageMetadata; alt: string; key: string };
 const ALT: Record<string, string> = {
   wedding: "Bride and groom on their wedding day in Iowa",
   proposal: "Surprise proposal photographed in Iowa",
-  couples: "Engaged couple during a fall session in North Iowa",
+  couples: "Couple during a fall session in North Iowa",
   family: "Family photo session in North Iowa",
   seniors: "Senior portrait session in Iowa",
-  engagements: "Engaged couple during a North Iowa engagement session",
+  engagements: "Couple during a North Iowa couples session",
   ceremony: "Church wedding ceremony in Iowa",
   "indoor-engagement": "Engaged couple during an indoor winter engagement session in Iowa",
 };
