@@ -1,5 +1,6 @@
 ---
 title: "A Spring Surprise Proposal"
+couple: "Keenan & Taylor"
 kind: Proposal
 location: "North Iowa"
 date: 2026-05-10

@@ -56,7 +56,7 @@ const sizesFor = (r: Row, a: number) => {
 ---
 <div class="gal" data-gallery aria-label={label}>
   {rows.map((r, ri) => (
-    <div class:list={["gal-row", `is-${r.kind}`, `n${r.items.length}`, hidden[ri] && "is-extra"]}>
+    <div class:list={["gal-row", `is-${r.kind}`, `n${r.items.length}`, r.items[0].a >= 1.2 && "lead-wide", hidden[ri] && "is-extra"]}>
       {r.items.map(({ p, href, w, h, a }) => (
         <a class="gal-item reveal" href={href} data-pswp-width={w} data-pswp-height={h} target="_blank" rel="noopener"
           style={r.kind === "row" ? `--a:${a.toFixed(4)}` : undefined}>
@@ -78,9 +78,13 @@ const sizesFor = (r: Row, a: number) => {
   .gal-item :global(img) { transition: transform 1.1s var(--ease); }
   .gal-item:hover :global(img) { transform: scale(1.025); }
   @media (max-width: 699px) {
-    .gal-row.n3, .gal-row.n4 { flex-wrap: wrap; }
-    .gal-row.n3 > :first-child, .gal-row.n4 > :first-child { flex-basis: 100%; }
+    /* phones: a landscape that leads a busy row gets its own line; portraits stay side by side,
+       so no single photo grows taller than the screen */
+    .gal-row.lead-wide.n3, .gal-row.n4 { flex-wrap: wrap; }
+    .gal-row.lead-wide.n3 > :first-child, .gal-row.lead-wide.n4 > :first-child { flex-basis: 100%; }
     .is-feature .gal-item { aspect-ratio: 3 / 2; }
+    .gal-row.is-row.n1 { justify-content: center; }
+    .gal-row.is-row.n1 .gal-item { flex: 0 0 auto; width: min(100%, calc(62svh * var(--a))); }
   }
   .gal-row.is-extra { display: none; }
   .gal.show-all .gal-row.is-extra { display: flex; }

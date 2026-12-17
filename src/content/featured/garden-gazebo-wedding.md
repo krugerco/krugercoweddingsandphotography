@@ -1,5 +1,6 @@
 ---
 title: "A Garden Gazebo Ceremony & Downtown Portraits"
+couple: "Olivia & Ian"
 kind: Wedding
 location: "Iowa"
 date: 2026-08-15
