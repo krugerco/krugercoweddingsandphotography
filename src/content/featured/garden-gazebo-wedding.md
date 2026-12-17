@@ -5,7 +5,7 @@ kind: Wedding
 location: "Iowa"
 date: 2026-08-15
 group: wedding
-cover: 9
+cover: 8
 description: "An intimate garden ceremony under a wooden gazebo, followed by black-and-white portraits downtown — documentary Iowa wedding photography by Kruger Co."
 ---
 Some weddings are all about the little moments: a mom fixing the veil one last time, a groom who can't stop grinning, a crowd that throws its hands in the air the second the officiant says *"you may kiss."*
