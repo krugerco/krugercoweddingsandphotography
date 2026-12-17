@@ -6,6 +6,8 @@
 //  - single: one big photo
 //  - video: muted looping background film (falls back to the first photo as poster / for reduced-motion)
 // A layered scrim (soft overall tint + a darker pool behind the words) keeps the title readable on any photo.
+// split: the words sit on their own dark panel beside the photos (photo on top on phones), so the
+// title never covers anyone's face, whatever photo is showing.
 import { Picture, getImage } from "astro:assets";
 import type { Photo } from "../lib/photos";
 import Placeholder from "./Placeholder.astro";
@@ -20,15 +22,16 @@ interface Props {
   align?: "left" | "center";
   /** seconds each photo stays up */
   every?: number;
+  split?: boolean;
 }
-const { title, script, photos, video, height = "full", align = "left", every = 6 } = Astro.props;
+const { title, script, photos, video, height = "full", align = "left", every = 6, split = false } = Astro.props;
 const list = photos.filter(Boolean) as Slide[];
 const first = list[0];
 const poster = first ? (await getImage({ src: first.src, width: 1920, format: "webp", quality: 80 })).src : undefined;
 const mode = video && (video.mp4 || video.webm) ? "video" : list.length >= 2 ? "slides" : "single";
 const shown = mode === "slides" ? list.slice(0, 6) : list.slice(0, 1);
 ---
-<section class:list={["hero", `h-${height}`, `m-${mode}`, `a-${align}`]} data-hero data-every={every} style={`--every:${every}s`}>
+<section class:list={["hero", `h-${height}`, `m-${mode}`, `a-${align}`, split && "hs"]} data-hero data-every={every} style={`--every:${every}s`}>
   <div class="hero-media">
     {mode === "video" ? (
       <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster={poster} aria-hidden="true">
@@ -40,7 +43,7 @@ const shown = mode === "slides" ? list.slice(0, 6) : list.slice(0, 1);
         <div class:list={["hero-slide", i === 0 && "is-on"]} aria-hidden={i === 0 ? undefined : "true"}>
           <Picture src={p.src} alt={p.alt} formats={["avif"]} fallbackFormat="webp"
             widths={[640, 960, 1280, 1600, 1920].filter((w) => w <= p.src.width)}
-            sizes="100vw" quality={80}
+            sizes={split ? "(min-width: 900px) 60vw, 100vw" : "100vw"} quality={80}
             loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} decoding="async"
             style={p.pos ? `object-position:${p.pos}` : undefined} />
         </div>
@@ -123,6 +126,31 @@ const shown = mode === "slides" ? list.slice(0, 6) : list.slice(0, 1);
   .hero-pause .i-play, .hero.is-paused .hero-pause .i-pause { display: none; }
   .hero.is-paused .hero-pause .i-play { display: block; }
   @media (max-width: 759px) { .hero-ctrl { justify-content: center; bottom: 16px; } .hero-dot { width: 26px; } }
+
+  /* split layout */
+  .hs { display: grid; background: #1d1a16; }
+  .hs .hero-shade { background: linear-gradient(180deg, rgba(12,10,8,.42) 0%, rgba(12,10,8,0) 22%); }
+  .hs .hero-media { position: relative; inset: auto; z-index: 0; grid-row: 1; grid-column: 1; }
+  .hs .hero-shade { z-index: 1; }
+  .hs .hero-copy { grid-row: 2; grid-column: 1; margin: 0; max-width: none; min-height: 0; justify-content: center;
+    padding: 36px var(--gutter) 44px; z-index: 2; }
+  .hs .hero-copy > * { max-width: 560px; }
+  .hs .hero-title { font-size: clamp(32px, 3.9vw, 60px); text-shadow: none; }
+  .hs .hero-script { text-shadow: none; color: #e9dfcf; }
+  .hs .hero-ctrl { z-index: 2; }
+  @media (max-width: 899px) {
+    .hs.h-full, .hs.h-tall { min-height: 0; }
+    .hs .hero-media { height: 64svh; min-height: 380px; }
+    .hs .hero-ctrl { bottom: auto; top: calc(max(64svh, 380px) - 46px); }
+  }
+  @media (min-width: 900px) {
+    .hs { grid-template-columns: minmax(400px, 5fr) 7fr; }
+    .hs.h-full { min-height: min(100svh, 900px); }
+    .hs .hero-media { grid-column: 2; }
+    .hs .hero-copy { grid-row: 1; grid-column: 1; padding: 150px clamp(32px, 4.5vw, 72px) 96px; }
+    .hs .hero-shade { background: linear-gradient(180deg, rgba(12,10,8,.45) 0%, rgba(12,10,8,0) 20%); }
+    .hs .hero-ctrl { left: auto; right: 0; width: auto; max-width: none; padding-right: var(--gutter); }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-slide, .hero-slide :global(img), .hero-slide.is-on :global(img) { transition: none; transform: none; }
