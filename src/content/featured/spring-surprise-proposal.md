@@ -5,7 +5,7 @@ kind: Proposal
 location: "North Iowa"
 date: 2026-05-10
 group: proposal
-cover: 3
+cover: 8
 description: "A secret spring proposal in an Iowa park — hidden-photographer proposal photography, champagne and a picnic setup, captured by Kruger Co."
 ---
 He planned every detail: a framed photo, a little picnic, champagne flutes and a bouquet waiting under the trees. Our job was to stay hidden until the moment he dropped to one knee.
