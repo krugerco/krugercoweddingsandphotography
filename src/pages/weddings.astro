@@ -20,7 +20,17 @@ const faq = [
   { q: "Do you offer engagement sessions?", a: "Yes! The Full Day photo collection includes one, and you can add one to any package." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
-const gallery = [photo("ceremony", 1, "Church wedding ceremony at the altar in Iowa"), ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
+const church = group("ceremony", {
+  1: "Bride and groom at the altar of a grand domed church in Iowa",
+  2: "Bride and groom kneeling at a golden church altar under a coffered ceiling",
+  3: "Bride and groom walking up the church aisle toward the altar",
+  4: "Newlyweds walking back down the aisle past their guests",
+  5: "Bride and groom laughing together inside the church in black and white",
+  6: "Bride and groom smiling together in a church pew",
+  7: "Groom kissing his bride's head at their reception",
+  8: "Bride and her friends celebrating at the wedding reception",
+});
+const gallery = [church[1], church[5], church[2], church[0], church[6], church[3], church[4], church[7], ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
 const og = await ogImage(photo("wedding", 16));
 ---
 <Base
