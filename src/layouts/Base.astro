@@ -142,8 +142,8 @@ const year = new Date().getFullYear();
   </footer>
 
   <style>
-    .site-hd { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
-      border-bottom: 1px solid transparent; transition: background .4s, border-color .4s, color .4s; }
+    .site-hd { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line); transition: background .4s, border-color .4s, color .4s; }
     .site-hd.is-scrolled { border-color: var(--line); }
     .site-hd.is-overlay { position: fixed; left: 0; right: 0; background: transparent; color: #fff; backdrop-filter: none; }
     .site-hd.is-overlay.is-scrolled { background: rgba(255,255,255,.95); color: var(--ink); backdrop-filter: blur(10px); }
@@ -152,10 +152,11 @@ const year = new Date().getFullYear();
     .wm-main { font: 300 clamp(24px, 2.4vw, 30px)/1 var(--serif); text-transform: uppercase; letter-spacing: .2em; }
     .wm-sub { font: 400 9.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .38em; margin-top: 7px; opacity: .8; }
     .hd-nav { display: none; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
-    .hd-nav a { font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .24em; text-decoration: none; padding: 8px 0; border-bottom: 1px solid transparent; }
+    .hd-nav a { font: 400 11.5px/1 var(--sans); text-transform: uppercase; letter-spacing: .2em; color: inherit; text-decoration: none; padding: 8px 0; border-bottom: 1px solid transparent; }
     .hd-nav a:hover, .hd-nav a[aria-current] { border-color: currentColor; }
+    .site-hd:not(.is-overlay) .hd-nav .hd-cta, .site-hd.is-scrolled .hd-nav .hd-cta { background: var(--green); border: 1px solid var(--green); color: #fff; padding: 13px 22px; }
     .hd-nav .hd-cta { border: 1px solid currentColor; padding: 12px 20px; }
-    .hd-nav .hd-cta:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .hd-nav .hd-cta:hover { background: var(--green-dk); color: #fff; border-color: var(--green-dk); }
     .hd-burger { width: 44px; height: 44px; display: grid; place-content: center; gap: 7px; background: none; border: 0; color: inherit; cursor: pointer; }
     @media (min-width: 1180px) { .hd-nav { display: flex; } .hd-burger { display: none; } }
     .hd-burger span:not(.sr-only) { width: 26px; height: 1px; background: currentColor; display: block; transition: transform .3s; }
