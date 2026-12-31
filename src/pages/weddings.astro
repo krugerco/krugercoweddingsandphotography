@@ -30,7 +30,7 @@ const church = group("ceremony", {
   7: "Groom kissing his bride's head at their reception",
   8: "Bride and her friends celebrating at the wedding reception",
 });
-const gallery = [church[1], church[5], church[2], church[0], church[6], church[3], church[4], church[7], ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
+const gallery = [church[1], church[5], church[2], church[6], church[4], church[3], church[7], church[0], ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
 const og = await ogImage(photo("wedding", 16));
 ---
 <Base
