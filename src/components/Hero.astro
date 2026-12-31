@@ -43,7 +43,7 @@ const shown = mode === "slides" ? list.slice(0, 6) : list.slice(0, 1);
         <div class:list={["hero-slide", i === 0 && "is-on"]} aria-hidden={i === 0 ? undefined : "true"}>
           <Picture src={p.src} alt={p.alt} formats={["avif"]} fallbackFormat="webp"
             widths={[640, 960, 1280, 1600, 1920].filter((w) => w <= p.src.width)}
-            sizes={split ? "(min-width: 900px) 60vw, 100vw" : "100vw"} quality={80}
+            sizes={split ? "(min-width: 900px) 60vw, 100vw" : "100vw"} quality={86}
             loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "low"} decoding="async"
             style={p.pos ? `object-position:${p.pos}` : undefined} />
         </div>
