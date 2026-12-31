@@ -21,14 +21,14 @@ const faq = [
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 const church = group("ceremony", {
-  1: "Bride and groom at the altar of a grand domed church in Iowa",
-  2: "Bride and groom kneeling at a golden church altar under a coffered ceiling",
-  3: "Bride and groom walking up the church aisle toward the altar",
-  4: "Newlyweds walking back down the aisle past their guests",
-  5: "Bride and groom laughing together inside the church in black and white",
-  6: "Bride and groom smiling together in a church pew",
-  7: "Groom kissing his bride's head at their reception",
-  8: "Bride and her friends celebrating at the wedding reception",
+  1: "Olivia and Ian at the altar of a grand domed church in Iowa",
+  2: "Olivia and Ian kneeling at a golden church altar under a coffered ceiling",
+  3: "Olivia and Ian walking up the church aisle toward the altar",
+  4: "Olivia and Ian walking back down the aisle past their guests",
+  5: "Olivia and Ian laughing together inside the church in black and white",
+  6: "Olivia and Ian smiling together in a church pew",
+  7: "Ian kissing Olivia's head at their reception",
+  8: "Olivia and her friends celebrating at the wedding reception",
 });
 const gallery = [church[1], church[5], church[2], church[6], church[4], church[3], church[7], church[0], ...group("wedding", { 1: "Bride and groom walking to their garden ceremony", 7: "Wide view of a garden gazebo wedding ceremony", 15: "Wedding guests gathered for a group photo", 19: "Outdoor wedding ceremony under a large tree in Iowa" })];
 const og = await ogImage(photo("wedding", 16));
@@ -41,12 +41,11 @@ const og = await ogImage(photo("wedding", 16));
   breadcrumbs={[{ name: "Weddings", href: "/weddings" }]}
   overlay
 >
-  <Hero title="Wedding<br>photography<br>&amp; film" script="intentional & unscripted" height="tall"
+  <Hero title="Wedding<br>photography<br>&amp; film" script="intentional & unscripted" split
     photos={[
-      photo("wedding", 16, "Bride laughing with her groom during the vows"),
-      photo("wedding", 1, "Groom turning to see his bride for the first time in a garden"),
-      { ...photo("wedding", 14, "Bride and groom holding each other close in black and white"), pos: "50% 40%" },
-      photo("wedding", 3, "Bride hugging a guest after the ceremony"),
+      { ...church[6], pos: "50% 32%" },
+      { ...photo("wedding", 9, "Olivia and Ian cheering under the gazebo right after the ceremony"), pos: "58% 40%" },
+      { ...church[5], pos: "50% 45%" },
     ]}>
     <div class="btn-row" style="justify-content:flex-start;margin-top:28px">
       <a class="btn solid" href={BUSINESS.bookUrl} target="_blank" rel="noopener">Check your date</a>

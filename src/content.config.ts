@@ -12,6 +12,7 @@ const featured = defineCollection({
     date: z.coerce.date(),
     group: z.string(),                      // photo folder name
     cover: z.number().default(1),           // which photo (1-based) is the cover
+    also: z.array(z.string()).optional(),   // more photo folders from the same couple, added after the main group
     only: z.array(z.number()).optional(),   // photo numbers in the group that belong to this story (default: all)
     description: z.string(),
     film: z.string().optional(),            // YouTube id of the wedding film
